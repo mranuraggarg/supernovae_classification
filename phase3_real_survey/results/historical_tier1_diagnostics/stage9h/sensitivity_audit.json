@@ -1,0 +1,40 @@
+{
+  "stage": "9H frozen-model sensitivity to observing-process counterfactuals",
+  "status": "diagnostic; exploratory (target labels previously examined); not a correction",
+  "model_retrained": false,
+  "preprocessing_refitted": false,
+  "threshold": 0.5,
+  "counterfactual_inputs_use_labels": false,
+  "counterfactual_inputs_use_peakmjd_or_redshift": false,
+  "reproduction_checks": {
+    "DES": {
+      "recomputed_feature_max_abs_difference": 5.684341886080802e-14,
+      "baseline_probability_max_abs_difference": 2.220446049250313e-16
+    },
+    "SDSS": {
+      "recomputed_feature_max_abs_difference": 1.4210854715202004e-14,
+      "baseline_probability_max_abs_difference": 2.220446049250313e-16
+    }
+  },
+  "des_like_offsets_days": {
+    "g": 0.0,
+    "r": 0.0006944444444444445,
+    "i": 0.001388888888888889,
+    "z": 0.0020833333333333333
+  },
+  "season_gap_days": 100.0,
+  "sdss_objects_with_all_bands_at_r_peak_epoch": 343,
+  "des_single_season_fallback_to_baseline": 0,
+  "model_sha256": "b961bd8f756e7d5976a22dcf549a7ed3873096caff777b7dc811c53ec885967f",
+  "outputs_sha256": {
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9h/counterfactual_predictions.csv": "70c574c5190f64d1806dda0acce0070d54ad5f09da179c684d0daf00b3faaa45",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9h/counterfactual_group_summary.csv": "7785d31514dfa6e262e09ecc4febe2d6007e35e1107baaec300db0a8fa1f5236",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9h/counterfactual_metrics.csv": "036ee56184025538a8f3cbb393fcc60dce77e5dc7478f89116359fa5706fabd9",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9h/counterfactual_object_audit.csv": "e61e3d83eb3f9aab1e6cd1d265f6085050c3f1403052d2e2cb3e77e6632f0c5d"
+  },
+  "versions": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.3",
+    "xgboost": "3.2.0"
+  }
+}
