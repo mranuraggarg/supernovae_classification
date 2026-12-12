@@ -1,0 +1,575 @@
+{
+  "stage": "G0 integrity audit items",
+  "generated_utc": "2026-12-12T13:25:00.846225+00:00",
+  "classifier_executed": true,
+  "classifier_retrained": false,
+  "threshold_tuned": false,
+  "labels_used_for_fitting": false,
+  "model_sha256": "b961bd8f756e7d5976a22dcf549a7ed3873096caff777b7dc811c53ec885967f",
+  "inputs_sha256": {
+    "data/processed/phase2_tier1_compact_baseline.csv": "50424499da2c2bcc2bc570d645f57024ad42dc7c048592b27e9a1af944648bfd",
+    "phase3_real_survey/results/historical_tier1_des/stage8c/individual_predictions.csv": "1d60ad1eec9b1557b1e1e9479e6bc5ca8ea0d89cc76dd041b91ae696fae14233",
+    "phase3_real_survey/results/historical_tier1_sdss/stage9d/individual_predictions.csv": "6ceac0f3deb613e671f6a3ee646771b811f0b09a562c5ac8732e9d93eed57754",
+    "phase3_real_survey/results/historical_tier1_des/des_historical_tier1_16.csv": "f2968b811482d84ad0c9a9d2b1134dd99af400ae42fc22da7007fd86d31af7e0",
+    "phase3_real_survey/results/historical_tier1_sdss/sdss_historical_tier1_16.csv": "d89e19222fd3e35dd4955483b71dcb7a128e7be4eebf9d715b0e9442d2e22e48",
+    "phase3_real_survey/data/raw/des/DES-SN5YR-1.2/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES.README": "75cd01a0786cbe983b71b154565c8158fcb97e4b7113633457b77350eb845544",
+    "archive/phase2/scripts/phase2_tier1_finalize_compact_baseline.py": "4603ffcfe3300eba7a1684e4870aea4045d8be7e9cf3b4ca010fe0e28c556f03"
+  },
+  "A_type_codes": {
+    "DES": {
+      "readme": "phase3_real_survey/data/raw/des/DES-SN5YR-1.2/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES.README",
+      "readme_table": {
+        "0": [
+          "NO_TYPE",
+          19138
+        ],
+        "1": [
+          "SNIa",
+          353
+        ],
+        "4": [
+          "SNIa-pec",
+          1
+        ],
+        "5": [
+          "SNI",
+          1
+        ],
+        "23": [
+          "SNIIb",
+          5
+        ],
+        "29": [
+          "SNII",
+          44
+        ],
+        "122": [
+          "SNIIn?",
+          1
+        ],
+        "129": [
+          "SNII?",
+          16
+        ],
+        "32": [
+          "SNIb",
+          1
+        ],
+        "33": [
+          "SNIc",
+          4
+        ],
+        "39": [
+          "SNIbc",
+          39
+        ],
+        "139": [
+          "SNIbc?",
+          4
+        ],
+        "41": [
+          "SLSN-I",
+          15
+        ],
+        "66": [
+          "SLSN-II",
+          1
+        ],
+        "141": [
+          "SLSN-I?",
+          3
+        ],
+        "80": [
+          "AGN",
+          49
+        ],
+        "81": [
+          "TDE",
+          1
+        ],
+        "82": [
+          "M-Star",
+          2
+        ],
+        "180": [
+          "AGN?",
+          1
+        ]
+      },
+      "head_fits_counts": {
+        "0": 19138,
+        "1": 353,
+        "4": 1,
+        "5": 1,
+        "23": 5,
+        "29": 44,
+        "32": 1,
+        "33": 4,
+        "39": 7,
+        "41": 15,
+        "66": 1,
+        "80": 49,
+        "81": 1,
+        "82": 2,
+        "101": 59,
+        "122": 1,
+        "129": 16,
+        "139": 4,
+        "141": 3,
+        "180": 1
+      },
+      "readme_nevt_matches_head_fits": {
+        "0": true,
+        "1": true,
+        "4": true,
+        "5": true,
+        "23": true,
+        "29": true,
+        "122": true,
+        "129": true,
+        "32": true,
+        "33": true,
+        "39": false,
+        "139": true,
+        "41": true,
+        "66": true,
+        "141": true,
+        "80": true,
+        "81": true,
+        "82": true,
+        "180": true
+      },
+      "documented_secure_mapping": {
+        "1": "Ia",
+        "23": "CC",
+        "29": "CC",
+        "32": "CC",
+        "33": "CC",
+        "39": "CC"
+      },
+      "code_mapping": {
+        "1": "Ia",
+        "23": "CC",
+        "29": "CC",
+        "32": "CC",
+        "33": "CC",
+        "39": "CC"
+      },
+      "code_matches_documentation": true,
+      "excluded_documented_types": {
+        "0": "NO_TYPE",
+        "4": "SNIa-pec",
+        "5": "SNI",
+        "122": "SNIIn?",
+        "129": "SNII?",
+        "139": "SNIbc?",
+        "41": "SLSN-I",
+        "66": "SLSN-II",
+        "141": "SLSN-I?",
+        "80": "AGN",
+        "81": "TDE",
+        "82": "M-Star",
+        "180": "AGN?"
+      },
+      "stage8c_predictions": {
+        "rows": 185,
+        "codes_present": {
+          "29": 39,
+          "1": 134,
+          "33": 3,
+          "39": 6,
+          "23": 2,
+          "32": 1
+        },
+        "all_codes_secure": true,
+        "y_true_matches_documented_mapping": true
+      }
+    },
+    "SDSS": {
+      "documentation": "Sako et al. Table 3, arXiv:1401.3317 preprint render (README01.DATA points to the DR paper Table 3); counts informational",
+      "table3_vs_head_fits": {
+        "Unknown": {
+          "codes": [
+            0
+          ],
+          "table3": 1584,
+          "head_fits": 2009
+        },
+        "Variable": {
+          "codes": [
+            5
+          ],
+          "table3": 3225,
+          "head_fits": 3225
+        },
+        "pSNII": {
+          "codes": [
+            101
+          ],
+          "table3": 1841,
+          "head_fits": 1628
+        },
+        "pSNIbc": {
+          "codes": [
+            102
+          ],
+          "table3": 24,
+          "head_fits": 16
+        },
+        "pSNIa": {
+          "codes": [
+            103
+          ],
+          "table3": 677,
+          "head_fits": 624
+        },
+        "zSNII": {
+          "codes": [
+            104
+          ],
+          "table3": 411,
+          "head_fits": 357
+        },
+        "zSNIbc": {
+          "codes": [
+            105
+          ],
+          "table3": 62,
+          "head_fits": 40
+        },
+        "zSNIa": {
+          "codes": [
+            106
+          ],
+          "table3": 907,
+          "head_fits": 824
+        },
+        "AGN": {
+          "codes": [
+            110
+          ],
+          "table3": 906,
+          "head_fits": 906
+        },
+        "SLSN": {
+          "codes": [
+            114
+          ],
+          "table3": 3,
+          "head_fits": 3
+        },
+        "SNIb": {
+          "codes": [
+            111,
+            115
+          ],
+          "table3": 8,
+          "head_fits": 10
+        },
+        "SNIc": {
+          "codes": [
+            112
+          ],
+          "table3": 11,
+          "head_fits": 12
+        },
+        "SNII": {
+          "codes": [
+            113,
+            117
+          ],
+          "table3": 62,
+          "head_fits": 64
+        },
+        "SNIa?": {
+          "codes": [
+            119
+          ],
+          "table3": 36,
+          "head_fits": 41
+        },
+        "SNIa": {
+          "codes": [
+            118,
+            120
+          ],
+          "table3": 500,
+          "head_fits": 499
+        }
+      },
+      "table3_counts_match_head_fits": false,
+      "head_fits_codes_not_in_table3": {},
+      "documented_secure_mapping": {
+        "111": "CC",
+        "115": "CC",
+        "112": "CC",
+        "113": "CC",
+        "117": "CC",
+        "118": "Ia",
+        "120": "Ia"
+      },
+      "validator_mapping": {
+        "118": "Ia",
+        "120": "Ia",
+        "111": "CC",
+        "115": "CC",
+        "112": "CC",
+        "113": "CC",
+        "117": "CC"
+      },
+      "evaluator_mapping": {
+        "118": "Ia",
+        "120": "Ia",
+        "111": "CC",
+        "115": "CC",
+        "112": "CC",
+        "113": "CC",
+        "117": "CC"
+      },
+      "validator_matches_documentation": true,
+      "evaluator_matches_validator": true,
+      "excluded_documented_types": {
+        "Unknown": [
+          0
+        ],
+        "Variable": [
+          5
+        ],
+        "pSNII": [
+          101
+        ],
+        "pSNIbc": [
+          102
+        ],
+        "pSNIa": [
+          103
+        ],
+        "zSNII": [
+          104
+        ],
+        "zSNIbc": [
+          105
+        ],
+        "zSNIa": [
+          106
+        ],
+        "AGN": [
+          110
+        ],
+        "SLSN": [
+          114
+        ],
+        "SNIa?": [
+          119
+        ]
+      },
+      "stage9d_predictions": {
+        "rows": 366,
+        "codes_present": {
+          "120": 300,
+          "113": 49,
+          "118": 5,
+          "112": 8,
+          "111": 4
+        },
+        "all_codes_secure": true,
+        "y_true_matches_documented_mapping": true
+      }
+    }
+  },
+  "B_spcc_count": {
+    "counts": {
+      "raw_DES_SN_DAT_files": 21319,
+      "LIST_entries": 21319,
+      "DUMP_SN_rows": 21319,
+      "README_total": 21319,
+      "README_combined_after_cuts": 21319,
+      "compact_feature_table_rows": 21319,
+      "full_feature_table_rows": 21319,
+      "artifact_verification_total": 21319,
+      "artifact_train_plus_test": 21319
+    },
+    "id_sets_equal": {
+      "LIST_vs_raw": true,
+      "DUMP_vs_raw": true,
+      "compact_table_vs_raw": true,
+      "full_table_vs_raw": true
+    },
+    "duplicate_ids": {
+      "LIST": 0,
+      "DUMP": 0,
+      "compact_table": 0
+    },
+    "IGNORE_nonempty_lines": 0,
+    "KEY_files": {
+      "DES_UNBLIND+HOSTZ.KEY": {
+        "rows": 19756,
+        "unique": 19756,
+        "subset_of_raw": false
+      },
+      "DES_UNBLINDnoHOSTZ.KEY": {
+        "rows": 19731,
+        "unique": 19731,
+        "subset_of_raw": false
+      }
+    },
+    "unblind_csvs": {
+      "unblind_hostz_1.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_hostz_2.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_hostz_3.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_hostz_4.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_hostz_5.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_nohostz_1.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_nohostz_2.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_nohostz_3.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_nohostz_4.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      },
+      "unblind_nohostz_5.csv": {
+        "unique_objects": 21319,
+        "same_ids_as_raw": true
+      }
+    },
+    "class_breakdown": {
+      "II": 12027,
+      "Ia": 5088,
+      "Ib": 1438,
+      "Ic": 1104,
+      "IIn": 789,
+      "IIL": 425,
+      "Ibc": 259,
+      "IIP": 189
+    },
+    "Ia": 5088,
+    "non_Ia": 16231,
+    "any_source_equal_21318": false
+  },
+  "C_ap_tie_handling": {
+    "historical_source": "archive/phase2/scripts/phase2_tier1_finalize_compact_baseline.py",
+    "other_archived_copies_identical": {
+      "phase2_tier2_common.py": false,
+      "phase2_tier1_interpretability.py": true,
+      "phase2_tier4_compact_vs_full_uncertainty.py": false,
+      "phase2_tier1_benchmarks.py": true
+    },
+    "sklearn_version": "1.8.0",
+    "note": "historical formula: np.argsort(-scores) (quicksort, not stable) then step-sum over positives, so tied scores are ranked in an implementation-defined order; sklearn evaluates precision once per distinct threshold, so tied scores enter together.",
+    "SPCC_test": {
+      "historical_formula": 0.9277608810161283,
+      "sklearn": 0.9277608810161294,
+      "difference_hist_minus_sklearn": -1.1102230246251565e-15,
+      "reported_value": 0.9277608810161294,
+      "historical_tie_order_range": [
+        0.9277608810161283,
+        0.9277608810161283
+      ],
+      "ties": {
+        "n": 4264,
+        "distinct_scores": 4264,
+        "tied_groups": 0,
+        "objects_in_tied_groups": 0,
+        "mixed_class_tied_groups": 0,
+        "objects_in_mixed_class_groups": 0,
+        "largest_tied_group": 1
+      }
+    },
+    "DES": {
+      "historical_formula": 0.9178118156649737,
+      "sklearn": 0.9178118156649734,
+      "difference_hist_minus_sklearn": 3.3306690738754696e-16,
+      "reported_value": 0.9178118156649734,
+      "historical_tie_order_range": [
+        0.9178118156649737,
+        0.9178118156649737
+      ],
+      "ties": {
+        "n": 185,
+        "distinct_scores": 185,
+        "tied_groups": 0,
+        "objects_in_tied_groups": 0,
+        "mixed_class_tied_groups": 0,
+        "objects_in_mixed_class_groups": 0,
+        "largest_tied_group": 1
+      }
+    },
+    "SDSS": {
+      "historical_formula": 0.947809412074223,
+      "sklearn": 0.9478094120742228,
+      "difference_hist_minus_sklearn": 2.220446049250313e-16,
+      "reported_value": 0.948,
+      "historical_tie_order_range": [
+        0.947809412074223,
+        0.947809412074223
+      ],
+      "ties": {
+        "n": 366,
+        "distinct_scores": 366,
+        "tied_groups": 0,
+        "objects_in_tied_groups": 0,
+        "mixed_class_tied_groups": 0,
+        "objects_in_mixed_class_groups": 0,
+        "largest_tied_group": 1
+      }
+    }
+  },
+  "D_fluxcalerr_rule": {
+    "rules": {
+      "adapter": "finite(mjd, flux, ferr) and ferr > 0",
+      "historical": "finite(mjd, flux, ferr)"
+    },
+    "SDSS": {
+      "objects": 366,
+      "objects_with_nonpositive_err_obs": 0,
+      "nonpositive_err_observations": 0,
+      "zero_err_observations": 0,
+      "negative_err_observations": 0,
+      "objects_with_any_feature_change": 0,
+      "feature_change_counts": {},
+      "max_abs_probability_change": 0.0,
+      "threshold_0p5_prediction_changes": 0,
+      "per_object": {}
+    },
+    "DES": {
+      "nonpositive_err_feature_input_observations": 0,
+      "note": "DES adapter already applies the historical finite-only rule"
+    },
+    "SPCC_raw": {
+      "griz_observations": 2052860,
+      "nonpositive_err_observations": 20,
+      "note": "parsed from OBS: rows, column FLUXCALERR"
+    }
+  },
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.4.2",
+    "pandas": "3.0.3",
+    "xgboost": "3.2.0",
+    "sklearn": "1.8.0"
+  },
+  "script_sha256": "583335a22059b169a572a87653059ce4e35406d751601e4e0efefa776ac1f373"
+}

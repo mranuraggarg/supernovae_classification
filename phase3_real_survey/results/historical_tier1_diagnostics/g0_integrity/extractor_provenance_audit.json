@@ -1,0 +1,273 @@
+{
+  "stage": "G0 historical extractor provenance",
+  "generated_utc": "2026-12-12T13:17:37.668854+00:00",
+  "classifier_executed": false,
+  "threshold_tuned": false,
+  "labels_used_for_fitting": false,
+  "backup_root": "/Volumes/AstroSSD/share/github/supernovae_classification.backup.20260510-200046",
+  "repo_root": "/Volumes/AstroSSD/share/github/supernovae_classification",
+  "static_comparison": {
+    "files": [
+      {
+        "file": "__init__.py",
+        "backup_sha256": "d4421e20a9489f48924f50a9c1af93add1465f51e5d340052d2bcd167adcd9df",
+        "repo_sha256": "d4421e20a9489f48924f50a9c1af93add1465f51e5d340052d2bcd167adcd9df",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "cleaning/__init__.py",
+        "backup_sha256": "9c095d95479b2dee1c6b8f6a62aea989c3d8f2482b1ce8705b17d3b67e46d8f8",
+        "repo_sha256": "9c095d95479b2dee1c6b8f6a62aea989c3d8f2482b1ce8705b17d3b67e46d8f8",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "cleaning/spcc_clean.py",
+        "backup_sha256": "cbe1eae0dd3fd280c985e7b51ca63c0df8cecfc574f49f08980d8ac42f2d159d",
+        "repo_sha256": "cbe1eae0dd3fd280c985e7b51ca63c0df8cecfc574f49f08980d8ac42f2d159d",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "config.py",
+        "backup_sha256": "00ffcb4c778c9e3c0eb6a491980d2862c64144d3c106eca6cbec0745fdfa56c5",
+        "repo_sha256": "00ffcb4c778c9e3c0eb6a491980d2862c64144d3c106eca6cbec0745fdfa56c5",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "extraction/__init__.py",
+        "backup_sha256": "ca33c629844cd0b2cbf85762e3003e556db8abd3e16054530a73e68cd3ae6316",
+        "repo_sha256": "ca33c629844cd0b2cbf85762e3003e556db8abd3e16054530a73e68cd3ae6316",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "extraction/feature_registry.py",
+        "backup_sha256": "8906569ce3e0d684e4dd4e3d38db3830c06faf10be7b75b95f11613e166a9933",
+        "repo_sha256": "8906569ce3e0d684e4dd4e3d38db3830c06faf10be7b75b95f11613e166a9933",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "extraction/spcc_features.py",
+        "backup_sha256": "fbbeddb80adebc71f7020d2bcc36888e14eed7cb3fa35b68f2a1a0c2b51ee82e",
+        "repo_sha256": "fbbeddb80adebc71f7020d2bcc36888e14eed7cb3fa35b68f2a1a0c2b51ee82e",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "interpolation/__init__.py",
+        "backup_sha256": "38b91f564755e61663fb4971bfc09497f54583f9e4d8d713ed449991a1b8c4be",
+        "repo_sha256": "38b91f564755e61663fb4971bfc09497f54583f9e4d8d713ed449991a1b8c4be",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "interpolation/spcc_legacy_reference.py",
+        "backup_sha256": "111bef654ea737a4520700ccb3dbeb744cdd47c7d4f2556a7ac23ab923439067",
+        "repo_sha256": "111bef654ea737a4520700ccb3dbeb744cdd47c7d4f2556a7ac23ab923439067",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "interpolation/spcc_native_reconstruct.py",
+        "backup_sha256": "2526306ad4ccd878f1dce26a04bc3b16435e0c32fc6a3853982797e1c00f8433",
+        "repo_sha256": "2526306ad4ccd878f1dce26a04bc3b16435e0c32fc6a3853982797e1c00f8433",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "loaders/__init__.py",
+        "backup_sha256": "7e4aff45562f432e3ee3fb8cccc1b1a4aeeeddabe32bcafa05a0c618c7cc8d62",
+        "repo_sha256": "7e4aff45562f432e3ee3fb8cccc1b1a4aeeeddabe32bcafa05a0c618c7cc8d62",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "loaders/spcc_raw.py",
+        "backup_sha256": "66d14ab20f004939fa5541f1981eb159a652484c062ab04a6385b8ee45b94de3",
+        "repo_sha256": "66d14ab20f004939fa5541f1981eb159a652484c062ab04a6385b8ee45b94de3",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "policies.py",
+        "backup_sha256": "44e938ad3e9b33bf9b483c4ed8ad3226c73fa7c63172f4c3cfc604b81cb575e5",
+        "repo_sha256": "44e938ad3e9b33bf9b483c4ed8ad3226c73fa7c63172f4c3cfc604b81cb575e5",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "preprocess_spcc.py",
+        "backup_sha256": "53ffb8d94d1745a729e79db8bb1fb5757e159c0d74d415bf6e58bdaf879d78cf",
+        "repo_sha256": "53ffb8d94d1745a729e79db8bb1fb5757e159c0d74d415bf6e58bdaf879d78cf",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "schemas.py",
+        "backup_sha256": "c2426838724aea76b8d52c1b7a5a1ab555a3827ed500cb93ced57ae139c3b283",
+        "repo_sha256": "c2426838724aea76b8d52c1b7a5a1ab555a3827ed500cb93ced57ae139c3b283",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "validation/__init__.py",
+        "backup_sha256": "4f922cde86eb41262e9b55288bd2b65a5a006a55a3975c8faa57d0db51c992df",
+        "repo_sha256": "4f922cde86eb41262e9b55288bd2b65a5a006a55a3975c8faa57d0db51c992df",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      },
+      {
+        "file": "validation/checks.py",
+        "backup_sha256": "c377740480a39ee3a44c99c8f339766409087af613d8bcc3c49a55e6ba52c7bc",
+        "repo_sha256": "c377740480a39ee3a44c99c8f339766409087af613d8bcc3c49a55e6ba52c7bc",
+        "identical": true,
+        "git_tracked": true,
+        "git_clean": true
+      }
+    ],
+    "n_backup_files": 17,
+    "n_repo_files": 17,
+    "all_identical": true,
+    "all_tracked_and_clean": true,
+    "git_head": "2f395a6c2fd38f94336e48507a0260e2184d83a5"
+  },
+  "spcc_functional": {
+    "repo_module_file": "/Volumes/AstroSSD/share/github/supernovae_classification/feature_pipeline/__init__.py",
+    "raw_glob": "data/spcc/raw/DES_SN*.DAT",
+    "raw_file_count": 21319,
+    "rebuilt_rows": 21319,
+    "frozen_rows": 21319,
+    "frozen_table_sha256": "50424499da2c2bcc2bc570d645f57024ad42dc7c048592b27e9a1af944648bfd",
+    "rebuilt_label_distribution": {
+      "II": 12027,
+      "Ib": 1438,
+      "IIn": 789,
+      "Ia": 5088,
+      "IIL": 425,
+      "Ic": 1104,
+      "IIP": 189,
+      "Ibc": 259
+    },
+    "same_object_ids": true,
+    "same_row_order": true,
+    "per_feature": {
+      "z_peak_flux": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "r_mean_flux": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "peak_color_g_minus_r": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "i_peak_flux": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "peak_color_r_minus_i": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "peak_color_i_minus_z": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "g_mean_flux": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "r_peak_flux": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "z_std_flux": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "i_amplitude": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "i_std_flux": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "time_span": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "z_time_of_peak": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "i_time_of_peak": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "r_time_of_peak": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "r_std_flux": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      }
+    },
+    "bit_identical_features": true,
+    "labels_identical": true,
+    "sim_z_identical": true
+  },
+  "adapter_functional": {
+    "DES": {
+      "script": "phase3_real_survey/scripts/extract_des_historical_tier1.py",
+      "returncode": 0,
+      "stderr_tail": "",
+      "committed_table": "phase3_real_survey/results/historical_tier1_des/des_historical_tier1_16.csv",
+      "committed_sha256": "f2968b811482d84ad0c9a9d2b1134dd99af400ae42fc22da7007fd86d31af7e0",
+      "rebuilt_sha256": "f2968b811482d84ad0c9a9d2b1134dd99af400ae42fc22da7007fd86d31af7e0",
+      "byte_identical": true,
+      "rebuilt_historical_root": "/Volumes/AstroSSD/share/github/supernovae_classification"
+    },
+    "SDSS": {
+      "script": "phase3_real_survey/scripts/extract_sdss_historical_tier1.py",
+      "returncode": 0,
+      "stderr_tail": "",
+      "committed_table": "phase3_real_survey/results/historical_tier1_sdss/sdss_historical_tier1_16.csv",
+      "committed_sha256": "d89e19222fd3e35dd4955483b71dcb7a128e7be4eebf9d715b0e9442d2e22e48",
+      "rebuilt_sha256": "d89e19222fd3e35dd4955483b71dcb7a128e7be4eebf9d715b0e9442d2e22e48",
+      "byte_identical": true,
+      "rebuilt_historical_root": "/Volumes/AstroSSD/share/github/supernovae_classification"
+    }
+  },
+  "pass": true,
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.4.2",
+    "pandas": "3.0.3",
+    "xgboost": "3.2.0"
+  },
+  "script_sha256": "cf85727898e30e008d3004c080ebcf910964f5b3555e14a7b4e24fc00e481897"
+}

@@ -1,0 +1,647 @@
+{
+  "stage": "G0 placeholder-metadata independence",
+  "generated_utc": "2026-12-12T13:17:51.147856+00:00",
+  "classifier_executed": false,
+  "threshold_tuned": false,
+  "labels_used": false,
+  "feature_pipeline_module": "/Volumes/AstroSSD/share/github/supernovae_classification/feature_pipeline/__init__.py",
+  "features": [
+    "z_peak_flux",
+    "r_mean_flux",
+    "peak_color_g_minus_r",
+    "i_peak_flux",
+    "peak_color_r_minus_i",
+    "peak_color_i_minus_z",
+    "g_mean_flux",
+    "r_peak_flux",
+    "z_std_flux",
+    "i_amplitude",
+    "i_std_flux",
+    "time_span",
+    "z_time_of_peak",
+    "i_time_of_peak",
+    "r_time_of_peak",
+    "r_std_flux"
+  ],
+  "placeholder_metadata": {
+    "survey": "SPCC",
+    "sn_type": null,
+    "sim_type": "Ia",
+    "sim_z": 0.1,
+    "ra": 0.0,
+    "decl": 0.0,
+    "mwebv": 0.0,
+    "hostid": null,
+    "hostz": null,
+    "spec": null
+  },
+  "n_variants_per_object": 35,
+  "static_inventory": {
+    "event_attributes_read": [
+      "observations",
+      "sim_type",
+      "sim_z",
+      "snid"
+    ],
+    "dict_keys_receiving_event_attributes": {
+      "snid": [
+        "snid"
+      ],
+      "sim_type": [
+        "label_name",
+        "label_id"
+      ],
+      "sim_z": [
+        "sim_z"
+      ],
+      "observations": [
+        "observation_count",
+        "observed_band_count"
+      ]
+    },
+    "model_features_receiving_metadata": [],
+    "note": "reconstruct_bandwise_grid and normalize_event_observations read only event.observations"
+  },
+  "surveys": {
+    "DES": {
+      "summary": {
+        "objects": 185,
+        "baseline_reproduces_committed_table_bitwise": 185,
+        "committed_table": "phase3_real_survey/results/historical_tier1_des/des_historical_tier1_16.csv",
+        "committed_table_sha256": "f2968b811482d84ad0c9a9d2b1134dd99af400ae42fc22da7007fd86d31af7e0",
+        "unknown_sim_type_behaviour": {
+          "None": "KeyError: None",
+          "'CC'": "KeyError: 'CC'",
+          "'Ia?'": "KeyError: 'Ia?'",
+          "''": "KeyError: ''"
+        }
+      },
+      "variants": {
+        "{\"sim_type\": \"Ia\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"II\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ibc\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIn\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIP\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIL\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ib\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ic\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.0}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.05}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.3}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.75}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 1.5}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_z\": -1.0}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_z\": \"nan\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_z\": null}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"survey\": \"DES\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"survey\": \"SDSS\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"survey\": \"SDSS-II\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"survey\": \"DES-SN5YR\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"survey\": null}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"survey\": \"\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"snid\": 0}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"snid\": -1}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"snid\": 1000000000000}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 1}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 120}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 0}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"ra\": 52.5, \"decl\": -27.5}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"ra\": 359.9, \"decl\": 89.9}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"ra\": \"nan\", \"decl\": \"nan\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"mwebv\": 0.5}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"mwebv\": \"nan\"}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"hostid\": 12345, \"hostz\": [0.2, 0.01], \"spec\": [0.2, 0.001]}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"II\", \"sim_z\": 1.2, \"survey\": \"DES\", \"ra\": 10.0, \"decl\": 10.0, \"mwebv\": 0.1, \"snid\": 7, \"sn_type\": 29, \"hostz\": [1.2, 0.1], \"spec\": [1.2, 0.01]}": {
+          "tested": 185,
+          "identical": 185,
+          "differing_objects": []
+        }
+      }
+    },
+    "SDSS": {
+      "summary": {
+        "objects": 366,
+        "baseline_reproduces_committed_table_bitwise": 366,
+        "committed_table": "phase3_real_survey/results/historical_tier1_sdss/sdss_historical_tier1_16.csv",
+        "committed_table_sha256": "d89e19222fd3e35dd4955483b71dcb7a128e7be4eebf9d715b0e9442d2e22e48",
+        "unknown_sim_type_behaviour": {
+          "None": "KeyError: None",
+          "'CC'": "KeyError: 'CC'",
+          "'Ia?'": "KeyError: 'Ia?'",
+          "''": "KeyError: ''"
+        }
+      },
+      "variants": {
+        "{\"sim_type\": \"Ia\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"II\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ibc\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIn\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIP\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIL\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ib\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ic\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.0}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.05}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.3}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.75}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 1.5}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_z\": -1.0}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_z\": \"nan\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_z\": null}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"survey\": \"DES\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"survey\": \"SDSS\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"survey\": \"SDSS-II\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"survey\": \"DES-SN5YR\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"survey\": null}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"survey\": \"\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"snid\": 0}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"snid\": -1}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"snid\": 1000000000000}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 1}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 120}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 0}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"ra\": 52.5, \"decl\": -27.5}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"ra\": 359.9, \"decl\": 89.9}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"ra\": \"nan\", \"decl\": \"nan\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"mwebv\": 0.5}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"mwebv\": \"nan\"}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"hostid\": 12345, \"hostz\": [0.2, 0.01], \"spec\": [0.2, 0.001]}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"II\", \"sim_z\": 1.2, \"survey\": \"DES\", \"ra\": 10.0, \"decl\": 10.0, \"mwebv\": 0.1, \"snid\": 7, \"sn_type\": 29, \"hostz\": [1.2, 0.1], \"spec\": [1.2, 0.01]}": {
+          "tested": 366,
+          "identical": 366,
+          "differing_objects": []
+        }
+      }
+    },
+    "SPCC": {
+      "summary": {
+        "objects": 1066,
+        "selection": "every 20th sorted raw file (label-blind)",
+        "raw_glob": "/Volumes/AstroSSD/share/github/supernovae_classification/data/spcc/raw/DES_SN*.DAT"
+      },
+      "variants": {
+        "{\"sim_type\": \"Ia\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"II\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ibc\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIn\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIP\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"IIL\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ib\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"Ic\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.0}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.05}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.3}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 0.75}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_z\": 1.5}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_z\": -1.0}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_z\": \"nan\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_z\": null}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"survey\": \"DES\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"survey\": \"SDSS\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"survey\": \"SDSS-II\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"survey\": \"DES-SN5YR\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"survey\": null}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"survey\": \"\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"snid\": 0}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"snid\": -1}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"snid\": 1000000000000}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 1}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 120}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sn_type\": 0}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"ra\": 52.5, \"decl\": -27.5}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"ra\": 359.9, \"decl\": 89.9}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"ra\": \"nan\", \"decl\": \"nan\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"mwebv\": 0.5}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"mwebv\": \"nan\"}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"hostid\": 12345, \"hostz\": [0.2, 0.01], \"spec\": [0.2, 0.001]}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"sim_type\": \"II\", \"sim_z\": 1.2, \"survey\": \"DES\", \"ra\": 10.0, \"decl\": 10.0, \"mwebv\": 0.1, \"snid\": 7, \"sn_type\": 29, \"hostz\": [1.2, 0.1], \"spec\": [1.2, 0.01]}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        },
+        "{\"own SPCC metadata -> adapter placeholder\": true}": {
+          "tested": 1066,
+          "identical": 1066,
+          "differing_objects": []
+        }
+      }
+    }
+  },
+  "total_object_variant_tests": 57661,
+  "total_bit_identical": 57661,
+  "pass": true,
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.4.2",
+    "pandas": "3.0.3"
+  },
+  "script_sha256": "cf9406fac8389873043a32e3968ec6bd79e9f57d4fba9b695dcc02fe66345e3b"
+}
