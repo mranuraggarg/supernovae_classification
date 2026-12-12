@@ -1,0 +1,109 @@
+{
+  "all_pass": true,
+  "checks": {
+    "deterministic": {
+      "pass": true
+    },
+    "faint_event_uncertainty": {
+      "bright_sigma_r_minus_i": 0.013935709222601489,
+      "faint_sigma_r_minus_i": null,
+      "pass": true,
+      "reason": "required_band_unsupported",
+      "status": "rejected"
+    },
+    "observation_rule": {
+      "dropped": 4,
+      "pass": true
+    },
+    "pull_r_minus_i": {
+      "mean": 0.06108778539934777,
+      "n": 200,
+      "pass": true,
+      "std": 0.952005549066988
+    },
+    "recovery_same_night_offset": {
+      "median_error": {
+        "color_g_minus_r_ref": -0.0007972873279356862,
+        "color_i_minus_z_ref": 0.007264057037242123,
+        "color_r_minus_i_ref": -0.002354910684531572,
+        "tau_fall_r": -0.2120464239922839,
+        "tau_rise": 0.02134967226864326
+      },
+      "n_accepted": 20,
+      "n_total": 20,
+      "pass": true
+    },
+    "recovery_simultaneous": {
+      "median_error": {
+        "color_g_minus_r_ref": 0.0029616010128727666,
+        "color_i_minus_z_ref": 0.0007791462060143979,
+        "color_r_minus_i_ref": -0.0024462601253568556,
+        "tau_fall_r": -0.06343004149805509,
+        "tau_rise": 0.008381430414319713
+      },
+      "n_accepted": 20,
+      "n_total": 20,
+      "pass": true
+    },
+    "season_choice": {
+      "pass": true,
+      "season_index": 1
+    },
+    "support_rule_missing_band": {
+      "pass": true,
+      "reason": "too_few_supported_bands",
+      "status": "rejected"
+    }
+  },
+  "classifier_executed": false,
+  "constants": {
+    "DETECTION_SNR": 3.0,
+    "LATE_OFFSET_REST_DAYS": 20.0,
+    "MIN_DETECTIONS_PER_BAND": 1,
+    "MIN_SUPPORTED_BANDS": 4,
+    "REFERENCE_BAND": "r",
+    "REQUIRED_BANDS": [
+      "r"
+    ],
+    "SEASON_GAP_DAYS": 45.0,
+    "T0_MARGIN_DAYS": 60.0,
+    "TAU_FALL_BOUNDS_OBS": [
+      1.0,
+      400.0
+    ],
+    "TAU_RISE_BOUNDS_OBS": [
+      0.5,
+      60.0
+    ],
+    "USE_REST_FRAME_TIME": true
+  },
+  "created_utc": "2026-12-12T13:59:47.157720+00:00",
+  "labels_read": false,
+  "mode": "synthetic_self_test",
+  "real_survey_data_read": false,
+  "script": "extract_robust_representation.py",
+  "script_sha256": "a964acb6e6a4ef298a9a96f5da7805e44455cf794d526492224170f5a5ff2c59",
+  "spec_version": "0.1.0-draft",
+  "truth": {
+    "features": {
+      "color_g_minus_r_ref": 0.4132986745660633,
+      "color_i_minus_z_ref": -0.0421706519950263,
+      "color_r_minus_i_ref": -0.15468804381392803,
+      "dcolor_g_minus_r_late": 0.3377845970358625,
+      "dcolor_i_minus_z_late": 0.0452390085315888,
+      "dcolor_r_minus_i_late": 0.1447648273010841,
+      "tau_fall_g": 18.000000000000004,
+      "tau_fall_i": 30.0,
+      "tau_fall_r": 25.000000000000004,
+      "tau_fall_z": 31.999999999999993,
+      "tau_rise": 3.0
+    },
+    "redshift": 0.2,
+    "t_ref_mjd": 60017.172748592886
+  },
+  "versions": {
+    "numpy": "2.4.2",
+    "python": "3.12.13",
+    "scipy": "1.17.1"
+  }
+}
