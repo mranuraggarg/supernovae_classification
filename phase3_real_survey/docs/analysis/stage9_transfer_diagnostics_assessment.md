@@ -3,7 +3,8 @@
 **Record date:** 2026-12-12
 
 **Status:** DRAFT for PI review. Intended repository path:
-`phase3_real_survey/docs/analysis/stage9fh_findings_record.md`
+`phase3_real_survey/docs/analysis/stage9_transfer_diagnostics_assessment.md`
+(renamed 2026-12-12 from `stage9fh_findings_record.md` to match the G0 roadmap)
 
 **Scope:** frozen SPCC-trained historical Tier-1 compact 16-feature XGBoost
 (model SHA-256 `b961bd8f756e7d5976a22dcf549a7ed3873096caff777b7dc811c53ec885967f`),

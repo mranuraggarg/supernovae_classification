@@ -6,7 +6,7 @@
 agreed version should be frozen under `phase3_real_survey/preregistration/`
 with its own SHA-256 **before** any target-survey evaluation.
 
-**Depends on:** Stage 9F–9H Findings Record (`stage9fh_findings_record.md`).
+**Depends on:** Stage 9F–9H Findings Record (`stage9_transfer_diagnostics_assessment.md`).
 
 ## 1. Decision
 
