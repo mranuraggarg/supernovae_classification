@@ -1,16 +1,16 @@
 # Roadmap to a GO for the Confirmatory Instrument-Aware Transfer Test
 
-Version: 0.2.0 (planning draft)
-Drafted: 2026-12-12 (v0.1.0); revised 2026-12-12 (v0.2.0, see Section 8)
+Version: 0.3.0 (planning draft)
+Drafted: 2026-12-12 (v0.1.0); revised 2026-12-12 (v0.2.0, v0.3.0, see Section 8)
 Status: PLANNING DOCUMENT — NOT A FROZEN PREREGISTRATION
 Gate: NO-GO for confirmatory testing until Gates G0–G5 below are passed
 
-**Gate status (v0.2.0):**
+**Gate status (v0.3.0):**
 
 | Gate | Status | Record |
 |---|---|---|
 | G0 | **PASSED** 2026-12-12 | `docs/analysis/g0_integrity_audit_record.md` |
-| G1 | In progress: specification drafted, not frozen | `preregistration/robust_representation_specification.md` |
+| G1 | In progress: specification v0.2.0 and pass criteria frozen for the primary (Hsiao07) factorial; production run started; SALT3 diverse-Ia and alternative-donor sensitivities pre-registered | `preregistration/robust_representation_specification.md`, `preregistration/g1_freeze_record_primary.json` |
 | G2 | Not started; decision D1 open | — |
 | G3 | Not started; decision D2 open | — |
 | G4 | Availability counted; **pass/fail not yet decidable** (needs the G1 support rule and the G3 power target) | `results/confirmation_sample_availability/` |
@@ -99,12 +99,14 @@ A gate failure is a recorded scientific outcome, not something to engineer aroun
 
 - Use the Stage 3C/3D forward-operator machinery to inject a class-mixed spectral library through the SDSS-II and DES operators. The library must not be Hsiao-only, and must be class-agnostic.
 - Run a factorial design that switches on (a) passbands and calibration only, (b) cadence and window only, and (c) depth and noise only. This addresses the main limitation recorded in Stage 3C.
+- *Amendment v0.3.0:* in G1, factor (a) changes the passband responses only, under one AB convention; documented calibration offsets are added as a separately identifiable contrast in G2. G1 measures operator effects **within each class**, not Ia/CC separability, because the primary Ia model has no host dust. A diverse-Ia (SALT3) sensitivity factorial is mandatory; its pass/fail matrix with the primary factorial is fixed in the G1 specification, Section 7.3.
 
-**Pass (*to be fixed at G5*):**
+**Pass:** *Amendment v0.3.0:* the G1 criteria are fixed in the G1 specification v0.2.0 (Section 6) before the production factorial, rather than at G5, so that they cannot drift after simulation output is seen. They implement the three points below, with interaction effects, direction-specific detectability and multiple-comparison control added. Original text:
 
 - For a pre-stated feature set, the passband-only component produces shifts that are resolvable at the achievable sample sizes.
 - For those features, the cadence- and noise-induced shifts are smaller than the passband-induced shifts, or are separately modelled with uncertainty.
 - Feature extraction succeeds for at least 95% of simulated objects in each survey, and any loss of objects is quantified by class.
+- *Amendment v0.3.0 (replaces the previous point for the G1 decision):* the 95% threshold applies to **extraction reliability** (accepted / supported) for each class group in each pure operator, and to the **overall usable yield** (accepted / all) of Ia. The adopted redshift regime is limited to redshifts where both hold in both surveys. CC support and yield are reported by class and redshift with no threshold, because a faint CC that a survey cannot detect is an observational limit that the real confirmation sample shares, not a failure of the representation. Made before the production factorial and before any of its output was seen.
 
 **Fail:** if no defensible feature set makes passband effects distinguishable, record that instrument-aware transfer cannot be tested with broad-band light-curve features at these depths. That is an informative negative result about the hypothesis as stated.
 
@@ -277,3 +279,4 @@ This draft may be revised until G5. Each revision increments the version, record
 |---|---|---|---|
 | 0.1.0 | 2026-12-12 | Initial planning draft | Labels of the 551 examined cohort objects (Stages 8C–9H), already exploratory. None for any other object. |
 | 0.2.0 | 2026-12-12 | Record G0 as passed; record the G4 availability count and the label-reading rule for the confirmation sample; add the gate status table. No gate criterion, endpoint or decision rule was changed. | As for 0.1.0, plus the pooled secure-type flag (Ia and CC not distinguished) for all HEAD objects, used only for the counts in G4. No Ia/CC information for any untouched object. |
+| 0.3.0 | 2026-12-12 | G1 amendments before the production factorial: revised 95% extraction rule (reliability per class plus Ia overall yield; CC support reported without threshold); G1 criteria fixed in the G1 specification v0.2.0 instead of at G5; passband factor in G1 is responses only, calibration offsets moved to G2 as a separate contrast; within-class framing; mandatory SALT3 sensitivity with a pre-registered interpretation table. Approved by the investigator ("adopt the revised DG1-11", "yes on the staged DG1-7 approach"). | As for 0.2.0. No Ia/CC information for any untouched object; no G1 production output seen. |
