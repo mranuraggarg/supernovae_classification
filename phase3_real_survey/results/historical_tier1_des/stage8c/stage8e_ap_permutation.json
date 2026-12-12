@@ -1,0 +1,28 @@
+{
+  "stage": "8E",
+  "analysis": "post_hoc_average_precision_permutation_test",
+  "hypothesis": "Observed AP exceeds the distribution obtained by permuting spectroscopic labels.",
+  "prediction_file": "phase3_real_survey/results/historical_tier1_des/stage8c/individual_predictions.csv",
+  "prediction_sha256": "1d60ad1eec9b1557b1e1e9479e6bc5ca8ea0d89cc76dd041b91ae696fae14233",
+  "observed_ap": 0.9178118156649734,
+  "positive_class": "Type Ia",
+  "positive_count": 134,
+  "negative_count": 51,
+  "permutations": 10000,
+  "seed": 42,
+  "null_mean": 0.7315466628738027,
+  "null_std": 0.03137135468041621,
+  "null_quantiles": {
+    "2.5%": 0.6721147588176577,
+    "50%": 0.7310768538327606,
+    "95%": 0.7838378230741837,
+    "97.5%": 0.7942374802558826,
+    "99%": 0.8057240899759448
+  },
+  "exceedances": 0,
+  "p_value_one_sided": 9.999000099990002e-05,
+  "reject_at_0_05": true,
+  "model_retrained": false,
+  "predictions_modified": false,
+  "analysis_status": "post_hoc_diagnostic"
+}

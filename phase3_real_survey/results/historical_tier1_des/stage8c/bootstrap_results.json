@@ -1,0 +1,59 @@
+{
+  "evaluation": "Stage 8C frozen external validation",
+  "uncertainty_analysis": "Stage 8D",
+  "cohort_size": 185,
+  "ia_count": 134,
+  "non_ia_count": 51,
+  "threshold": 0.5,
+  "bootstrap": {
+    "method": "stratified percentile",
+    "resamples": 10000,
+    "seed": 42
+  },
+  "confusion_matrix": {
+    "TN": 32,
+    "FP": 19,
+    "FN": 16,
+    "TP": 118
+  },
+  "metrics": {
+    "f1_Ia": {
+      "point_estimate": 0.8708487084870848,
+      "ci95_lower": 0.8303249097472925,
+      "ci95_upper": 0.9071428571428571
+    },
+    "average_precision": {
+      "point_estimate": 0.9178118156649734,
+      "ci95_lower": 0.859790397252204,
+      "ci95_upper": 0.9700539682207018
+    },
+    "balanced_accuracy": {
+      "point_estimate": 0.754023997658765,
+      "ci95_lower": 0.6802750951126719,
+      "ci95_upper": 0.8263827919227392
+    },
+    "roc_auc": {
+      "point_estimate": 0.860257535850161,
+      "ci95_lower": 0.7900204858062629,
+      "ci95_upper": 0.9203980099502488
+    }
+  },
+  "baseline": {
+    "always_Ia_f1": 0.8401253918495298,
+    "delta_f1": 0.03072331663755501,
+    "delta_f1_ci95": [
+      -0.009800482102237384,
+      0.0670174652933273
+    ]
+  },
+  "artifact_sha256": {
+    "phase3_real_survey/artifacts/historical_tier1_compact_16/phase2_tier1_compact_baseline_xgb.json": "b961bd8f756e7d5976a22dcf549a7ed3873096caff777b7dc811c53ec885967f",
+    "phase3_real_survey/artifacts/historical_tier1_compact_16/preprocessing.json": "9fcb70e1a068f0a3d84d63f8bed948e625205c89530de28f4a88bbd79f9cccf6",
+    "phase3_real_survey/results/historical_tier1_des/des_historical_tier1_16.csv": "f2968b811482d84ad0c9a9d2b1134dd99af400ae42fc22da7007fd86d31af7e0",
+    "phase3_real_survey/protocols/stage8b_frozen_external_evaluation.json": "6a429721149a0278262148a3b0bf10b74b99a0d89d717febaa073ccc5b8d121e"
+  },
+  "predictions_sha256": "1d60ad1eec9b1557b1e1e9479e6bc5ca8ea0d89cc76dd041b91ae696fae14233",
+  "no_retraining": true,
+  "no_des_calibration": true,
+  "no_threshold_optimization": true
+}

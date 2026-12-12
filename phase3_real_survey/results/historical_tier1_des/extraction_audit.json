@@ -1,0 +1,36 @@
+{
+  "stage": "DES historical Tier-1 feature extraction",
+  "classifier_executed": false,
+  "des_labels_used": false,
+  "feature_count": 16,
+  "features": [
+    "z_peak_flux",
+    "r_mean_flux",
+    "peak_color_g_minus_r",
+    "i_peak_flux",
+    "peak_color_r_minus_i",
+    "peak_color_i_minus_z",
+    "g_mean_flux",
+    "r_peak_flux",
+    "z_std_flux",
+    "i_amplitude",
+    "i_std_flux",
+    "time_span",
+    "z_time_of_peak",
+    "i_time_of_peak",
+    "r_time_of_peak",
+    "r_std_flux"
+  ],
+  "cohort_count": 185,
+  "cohort_ids_found": 185,
+  "missing_cohort_ids": [],
+  "successful_extractions": 185,
+  "failed_extractions": [],
+  "all_features_finite": true,
+  "historical_root": "/Volumes/AstroSSD/share/github/supernovae_classification.backup.20260510-200046",
+  "inputs_sha256": {
+    "head": "08c1fb41dfe8b4e8a969f205144f94c9f6838a1a895a0fedc75b837fb87fd00a",
+    "phot": "10248f0364e90f88626ef19cf5ecf052500bbcbfd27f14f8b94cf8ffbc7dd01c",
+    "cohort": "8963b9e1fb4fe0b30cec58599ae01c53ecf7088a3ddd555b5aed73098d39f669"
+  }
+}
