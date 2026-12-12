@@ -1,0 +1,63 @@
+{
+  "stage": "9G light-curve tracing of Stage 9F feature associations",
+  "classifier_loaded": false,
+  "features_modified": false,
+  "threshold_tuned": false,
+  "peakmjd_use": "descriptive phase reference only; not a feature or correction",
+  "recomputed_feature_max_abs_difference": {
+    "DES": 5.684341886080802e-14,
+    "SDSS": 1.4210854715202004e-14
+  },
+  "observations_removed_before_extraction": {
+    "DES": {
+      "n_ignore_removed": 0,
+      "n_nonpositive_err_removed": 0
+    },
+    "SDSS": {
+      "n_ignore_removed": 54,
+      "n_nonpositive_err_removed": 0
+    }
+  },
+  "season_gap_days": 100.0,
+  "sdss_ia_spearman_redshift_vs_probability": -0.5118341925176368,
+  "redshift_matching": {
+    "n_FN": 197,
+    "n_TP_pool": 108,
+    "with_replacement": true,
+    "unique_TP_used": 62
+  },
+  "input_paths": {
+    "DES": {
+      "head": "phase3_real_survey/data/raw/des/DES-SN5YR-1.2/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES_HEAD.FITS.gz",
+      "phot": "phase3_real_survey/data/raw/des/DES-SN5YR-1.2/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES_PHOT.FITS.gz"
+    },
+    "SDSS": {
+      "head": "/Volumes/AstroSSD/share/github/supernovae_classification/phase3_real_survey/data/raw/sdss/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS_HEAD.FITS",
+      "phot": "/Volumes/AstroSSD/share/github/supernovae_classification/phase3_real_survey/data/raw/sdss/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS_PHOT.FITS"
+    }
+  },
+  "input_sha256": {
+    "phase3_real_survey/results/historical_tier1_des/des_historical_tier1_16.csv": "f2968b811482d84ad0c9a9d2b1134dd99af400ae42fc22da7007fd86d31af7e0",
+    "phase3_real_survey/results/historical_tier1_sdss/sdss_historical_tier1_16.csv": "d89e19222fd3e35dd4955483b71dcb7a128e7be4eebf9d715b0e9442d2e22e48",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9f/object_level_features.csv": "e5f03f78441ddbd000e38e4a275fd067fa7821152c099ab991202b4edcd83272",
+    "data/processed/phase2_tier1_compact_baseline.csv": "50424499da2c2bcc2bc570d645f57024ad42dc7c048592b27e9a1af944648bfd"
+  },
+  "outputs_sha256": {
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/object_trace.csv": "43caa646b9bff0d52572e75f0160fe14f98943335d50286d2c934b2d230c8060",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/trace_group_medians.csv": "fec94122751c13ba0b02337939ca3c30fe12e09d98ccc0b10e2f4b13328039f7",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/sdss_ia_redshift_bins.csv": "66874e30ad70aed12fc9527157f52e7714c1e590341f7dc4b0e489a1380127a3",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/sdss_ia_partial_correlations.csv": "ce32af28e3e85136f400d037e1d490fa8581133742dca60ef80fd641648d5294",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/sdss_ia_redshift_matched_fn_vs_tp.csv": "c976319d63cad1bd1b02493a42992f550c938d05fdbaad861dd97175b41d374e",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/figures/sdss_ia_features_vs_redshift.png": "31fe0dcd80bfcd8dddfbc3b15b63d39a900d8010214132bbd5fe0feea387c54c",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/figures/zero_fill_structure.png": "605debdb6ec9d3c975b18b487889f796fdddd2341aa1969d3897e567673e6aae",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/figures/sdss_ia_async_vs_same_epoch_colours.png": "3bd493cf3750d73473dbf10a1cbd886efb1d707a2a3c1ba7578b43326786b429",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/figures/sdss_ia_matched_light_curves.png": "bc71510ed8bd00dc9da8b3023043ca2d6732810f13fd851e1e5a8ba2924ad170"
+  },
+  "historical_root": "/Volumes/AstroSSD/share/github/supernovae_classification.backup.20260510-200046",
+  "versions": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8"
+  }
+}
