@@ -1,0 +1,52 @@
+{
+  "record": "G1 freeze, primary Hsiao07 factorial and pre-registered alternative-donor sensitivity",
+  "created_utc": "2026-12-12T14:34:56.465613+00:00",
+  "git_head_at_freeze": "e50b6a7bc01251d0758c10beb9e166a299903372",
+  "note_git": "Files below were uncommitted at freeze; the investigator commits them. The SHA-256 values, not the commit, define the frozen state.",
+  "approval": "Investigator, 2026-12-12: 'you may start with the production using the decision recommendations'; 'yes for DG1-8, adopt the revised DG1-11 and yes on the staged DG1-7 approach'",
+  "information_state": {
+    "real_survey_photometry_read_for_G1": false,
+    "untouched_object_features_computed": false,
+    "untouched_object_ia_cc_split_read": false,
+    "g1_production_output_seen": false,
+    "label_free_inputs_used": [
+      "G4 pooled secure counts (support-rule selection, provisional n)"
+    ]
+  },
+  "runs_authorized": {
+    "primary": {
+      "design": "preregistration/g1_factorial_design_primary_frozen.json",
+      "command": "run_representation_operator_factorial.py --mode production --design <design> --shard I/6",
+      "outdir": "results/g1_robust_representation/factorial_production_primary"
+    },
+    "donor_random": {
+      "design": "preregistration/g1_factorial_design_donor_random_frozen.json",
+      "command": "same, with the donor_random design",
+      "outdir": "results/g1_robust_representation/factorial_production_donor_random"
+    }
+  },
+  "not_yet_frozen": "SALT3 diverse-Ia sensitivity: design pre-registered in the specification Section 7; code and parameters frozen in a separate record before it runs.",
+  "repository_files_sha256": {
+    "phase3_real_survey/preregistration/robust_representation_specification.md": "9c65fa5eba1ba6779387f2157df925d1df628436961cbcc3d6731df78f46232e",
+    "phase3_real_survey/preregistration/hypothesis_test_go_roadmap.md": "52c8ce6634b7cb2afebe424f8f59a8c72ed2c754eedda741c8f01ed2d88b13f0",
+    "phase3_real_survey/preregistration/g1_factorial_design_primary_frozen.json": "9452611dfe4c184ad48c54aed12347942e4567a6130b2c8e67a242b30ce07060",
+    "phase3_real_survey/preregistration/g1_factorial_design_donor_random_frozen.json": "78975347217639c74e6884af5d3bcf28c8de6e1c3a55de614febff223c6d9fe6",
+    "phase3_real_survey/scripts/extract_robust_representation.py": "6cae1c29878fa7f49491e3b6fcb62a02dbb7945a19d64e93a749cf6c28068f0a",
+    "phase3_real_survey/scripts/run_representation_operator_factorial.py": "a146c386ff24c925cb8e4973ed12cffc0cb220f8e3df4d09bbede6f15842eda6",
+    "phase3_real_survey/scripts/run_stage3c_production_monte_carlo.py": "da7f839a85ba5d0f081cde1fa2db3498debf4e8a6963118f6d83a6b0b6aab086",
+    "phase3_real_survey/results/confirmation_sample_availability/g4_availability_counts.json": "7c929eb0a64b099d12118bc6bfe1950a6678fc689724a4a3c887d5c0c083d88e",
+    "phase3_real_survey/results/g1_robust_representation/self_test/representation_self_test.json": "534a2c81b2700f4c77c1a5c0ddc610cf57adb80e14bdbbc4ff896dc7e7a7c3bb"
+  },
+  "external_inputs_sha256": {
+    "$SNDATA_ROOT/simlib/SDSS/SDSS_3year.SIMLIB": "fad8558b04c2fc10e26d18f42d016ab52311078ea87d8cfb44f1c47e3fe7c6c9",
+    "$SNDATA_ROOT/simlib/DES/DES-SN5YR_DES.SIMLIB": "f5575ecd5b50c526ff63b758c5f6b88a710a185040dfd3c6e5008ca7b67d92a0",
+    "$SNDATA_ROOT/simlib/SDSS/SDSS_fluxErrModel.DAT": "a69b5a69fbbcaf54e6da2f6687c2020b97973c392000103553eb59674b9e05e7",
+    "$SNDATA_ROOT/simlib/DES/DES-SN5YR_DES_FLUXERRMODEL_SIM.DAT": "2b6d0898fd1992a72cfa2322a79272a9557e8fc4cb98fa3193bd8ee00d2d80d9",
+    "$SNDATA_ROOT/filters/Bessell90/Bessell90_K09/B.dat": "631fc59cbe0ad29867912134b34f64ac7aaafd73b841560622ff7ede31be4c9d",
+    "$SNDATA_ROOT/standards/alpha_lyr_stis_010.dat": "c061d027c2e53cb264b9a34d355bb2c4dd4cdeae4abe94173169541bd2a4b56d"
+  },
+  "rules": [
+    "Criteria may not change after any production output is seen.",
+    "A run is valid only if its manifest's design_file_sha256 and script hashes match this record."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "record": "G1 freeze, SALT3 diverse-Ia sensitivity factorial (specification v0.2.0, Section 7)",
+  "created_utc": "2026-12-12T14:42:55.889207+00:00",
+  "git_head_at_freeze": "e50b6a7bc01251d0758c10beb9e166a299903372",
+  "information_state": {
+    "g1_primary_production_output_viewed": false,
+    "primary_production_status_at_freeze": "running; only process status, log progress lines and output file sizes inspected",
+    "untouched_object_ia_cc_split_read": false,
+    "untouched_object_features_computed": false
+  },
+  "implementation_choices_within_section_7": [
+    "Band validity (7.2) is applied with both the SDSS and the DECam response, so the same band set is used in all eight cells.",
+    "SALT phase 0 is used as the rest-frame B maximum for the peak anchor.",
+    "x1 and c come from a separate seeded stream (salt3_population); delta uses the primary's intrinsic stream.",
+    "Invalid-band observations are removed after the cell is realized, so valid-band noise draws equal the primary's."
+  ],
+  "pre_run_checks": {
+    "self_check": "colour law CL(B)=0, CL(V)=-1; c=0.1 reddens rest B-V by 0.1006; model B max at phase 0; band weights equal direct synthetic photometry: PASS",
+    "smoke": "48 objects, 384 records, scratch only, NOT_FOR_ANALYSIS",
+    "cc_reproduction_smoke": "CC records equal the primary code's on the same smoke design: 192/192, 0 mismatches",
+    "valid_bands_smoke": {
+      "0.03": "g r",
+      "0.15": "g r i",
+      "0.40": "r i z",
+      "0.70": "r i z"
+    }
+  },
+  "run_authorized": {
+    "design": "preregistration/g1_factorial_design_salt3_sensitivity_frozen.json",
+    "outdir": "phase3_real_survey/results/g1_robust_representation/factorial_production_salt3_sensitivity",
+    "command": "run_representation_salt3_sensitivity.py --mode production --design <design> --outdir <outdir> --shard I/6; then --check-cc against the primary outdir; then run_representation_operator_factorial.py --summarize <outdir> --design <design> (absolute paths)"
+  },
+  "repository_files_sha256": {
+    "phase3_real_survey/preregistration/robust_representation_specification.md": "9c65fa5eba1ba6779387f2157df925d1df628436961cbcc3d6731df78f46232e",
+    "phase3_real_survey/preregistration/g1_freeze_record_primary.json": "7a22cdc0439ad0d9d3b9b0ba9c0430f7e9bc8973fbf5300955d924dfb212c309",
+    "phase3_real_survey/preregistration/g1_factorial_design_salt3_sensitivity_frozen.json": "0f782d1d9cd1ec21b7e135c14d1790a7547310d9a6cba12d4654d4425ce2f09c",
+    "phase3_real_survey/scripts/run_representation_salt3_sensitivity.py": "0ff7fe1ca1202e1e4209f6e69d0025482e1b7c5afc4f1eb225caa869e13fef16",
+    "phase3_real_survey/scripts/run_representation_operator_factorial.py": "a146c386ff24c925cb8e4973ed12cffc0cb220f8e3df4d09bbede6f15842eda6",
+    "phase3_real_survey/scripts/extract_robust_representation.py": "6cae1c29878fa7f49491e3b6fcb62a02dbb7945a19d64e93a749cf6c28068f0a",
+    "phase3_real_survey/scripts/run_stage3c_production_monte_carlo.py": "da7f839a85ba5d0f081cde1fa2db3498debf4e8a6963118f6d83a6b0b6aab086"
+  },
+  "external_inputs_sha256": {
+    "$SNDATA_ROOT/models/SALT3/SALT3.DES5YR/salt3_template_0.dat.gz": "0b8f0ea7116b7514b9987e5d6e99878c145f23ab16545fbd071ebf64bc40196e",
+    "$SNDATA_ROOT/models/SALT3/SALT3.DES5YR/salt3_template_1.dat.gz": "e1e388af6452dd9b0fd1bc17ef1d91c23249978b2f2dc9f646cd9b443b1f6262",
+    "$SNDATA_ROOT/models/SALT3/SALT3.DES5YR/salt3_color_correction.dat.gz": "ec4685535341d39058bb820527f48c66f980099a01c5285f3028e08a816da38d",
+    "$SNDATA_ROOT/models/SALT3/SALT3.DES5YR/SALT3.INFO": "3f729cc4ff48efbaabe762d9c4fbdc94feb2915b75cb873a888b9e6b15847c6c",
+    "$SNDATA_ROOT/filters/Bessell90/Bessell90_K09/B.dat": "631fc59cbe0ad29867912134b34f64ac7aaafd73b841560622ff7ede31be4c9d",
+    "$SNDATA_ROOT/filters/Bessell90/Bessell90_K09/V.dat": "94633c9ef37cd18bbf385d9c121cdea00a40c95783e1f7ef7310b5408af76b2d"
+  }
+}
