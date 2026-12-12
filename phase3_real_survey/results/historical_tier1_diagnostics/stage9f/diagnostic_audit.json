@@ -1,0 +1,52 @@
+{
+  "stage": "9F historical Tier-1 16-feature class-conditional diagnostic",
+  "classifier_executed": false,
+  "model_trees_read_for_split_support": true,
+  "threshold_tuned": false,
+  "recalibrated": false,
+  "features_modified": false,
+  "standardization_source": "frozen SPCC preprocessing.json",
+  "input_sha256": {
+    "phase3_real_survey/results/historical_tier1_des/des_historical_tier1_16.csv": "f2968b811482d84ad0c9a9d2b1134dd99af400ae42fc22da7007fd86d31af7e0",
+    "phase3_real_survey/results/historical_tier1_des/stage8c/individual_predictions.csv": "1d60ad1eec9b1557b1e1e9479e6bc5ca8ea0d89cc76dd041b91ae696fae14233",
+    "phase3_real_survey/results/historical_tier1_sdss/sdss_historical_tier1_16.csv": "d89e19222fd3e35dd4955483b71dcb7a128e7be4eebf9d715b0e9442d2e22e48",
+    "phase3_real_survey/results/historical_tier1_sdss/stage9d/individual_predictions.csv": "6ceac0f3deb613e671f6a3ee646771b811f0b09a562c5ac8732e9d93eed57754",
+    "phase3_real_survey/artifacts/historical_tier1_compact_16/preprocessing.json": "9fcb70e1a068f0a3d84d63f8bed948e625205c89530de28f4a88bbd79f9cccf6",
+    "data/processed/phase2_tier1_compact_baseline.csv": "50424499da2c2bcc2bc570d645f57024ad42dc7c048592b27e9a1af944648bfd",
+    "phase3_real_survey/artifacts/historical_tier1_compact_16/phase2_tier1_compact_baseline_xgb.json": "b961bd8f756e7d5976a22dcf549a7ed3873096caff777b7dc811c53ec885967f"
+  },
+  "stage9d_hash_checks_passed": [
+    "des_features",
+    "des_predictions",
+    "model",
+    "preprocessing",
+    "sdss_features",
+    "sdss_predictions"
+  ],
+  "group_sizes": {
+    "SPCC Ia (all)": 5088,
+    "SPCC non-Ia (all)": 16231,
+    "SPCC Ia (0.05<=z<=0.30)": 213,
+    "SPCC non-Ia (0.05<=z<=0.30)": 1081,
+    "DES Ia": 134,
+    "DES CC": 51,
+    "DES Ia TP": 118,
+    "DES Ia FN": 16,
+    "SDSS Ia": 305,
+    "SDSS CC": 61,
+    "SDSS Ia TP": 108,
+    "SDSS Ia FN": 197
+  },
+  "outputs_sha256": {
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9f/feature_group_summary.csv": "b3fdd45dfa867dd295d06136057935f1f9ebe9b707590d600970c7a8305207e5",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9f/feature_comparisons.csv": "9ae876cbe7ff4f0defcbb43eb1c00299b487f7ca15e2611ecf3689e8045adac0",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9f/object_level_features.csv": "e5f03f78441ddbd000e38e4a275fd067fa7821152c099ab991202b4edcd83272",
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9f/model_split_support.csv": "f50e495354d6a77bd700a5dd0bd7d12fa69bcb36a0634bf73d41883787faaae7"
+  },
+  "versions": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  }
+}
