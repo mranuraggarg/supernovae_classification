@@ -114,3 +114,4 @@ phase3_real_survey/results/*
 # Keep the Stage 9F-9H transfer-diagnostic records (descriptive; no correction).
 !phase3_real_survey/results/historical_tier1_diagnostics/
 !phase3_real_survey/results/historical_tier1_diagnostics/**
+.DS_Store
