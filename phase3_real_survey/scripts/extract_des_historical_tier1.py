@@ -21,10 +21,14 @@ import pandas as pd
 from astropy.io import fits
 
 
-DEFAULT_BACKUP = Path(
-    "/Volumes/AstroSSD/share/github/"
-    "supernovae_classification.backup.20260510-200046"
-)
+# Root directory containing the historical ``feature_pipeline`` package.
+# Since Gate G0 (2026-12-12) this is the repository itself: the in-repo copy was
+# verified identical to the external backup and to reproduce the SPCC, DES and
+# SDSS feature tables bit-for-bit (validate_historical_extractor_provenance.py).
+# The name is kept for import compatibility. Pass --historical-root to use
+# /Volumes/AstroSSD/share/github/supernovae_classification.backup.20260510-200046
+# explicitly.
+DEFAULT_BACKUP = Path(__file__).resolve().parents[2]
 
 FEATURES = [
     "z_peak_flux",

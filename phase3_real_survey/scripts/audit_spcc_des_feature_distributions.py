@@ -29,8 +29,10 @@ BACKUP = Path(
     "supernovae_classification.backup.20260510-200046"
 )
 
+# In-repo copy; SHA-256 identical to the backup copy used originally
+# (6abb0faa98963587c07cfb803cb7c074988a922051bf4926b65a0f892ef3af1a).
 SPCC_PATH = (
-    BACKUP / "data/processed/spcc_features_tier1.csv"
+    ROOT / "data/processed/spcc_features_tier1.csv"
 )
 
 DES_PATH = (
