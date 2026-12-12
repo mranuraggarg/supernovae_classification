@@ -1,0 +1,104 @@
+{
+  "gate": "G4",
+  "purpose": "availability count of secure, unexamined objects; eligibility only, no class counts",
+  "examined_id_sources": {
+    "phase3_real_survey/results/historical_tier1_des/des_historical_tier1_16.csv": 185,
+    "phase3_real_survey/results/historical_tier1_des/stage8c/individual_predictions.csv": 185,
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9f/object_level_features.csv": 551,
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9g/object_trace.csv": 551,
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9h/counterfactual_object_audit.csv": 551,
+    "phase3_real_survey/results/historical_tier1_diagnostics/stage9h/counterfactual_predictions.csv": 551,
+    "phase3_real_survey/results/historical_tier1_sdss/sdss_historical_tier1_16.csv": 366,
+    "phase3_real_survey/results/historical_tier1_sdss/stage9d/individual_predictions.csv": 366,
+    "phase3_real_survey/results/real_feature_tables/des_compact_features.csv": 185,
+    "phase3_real_survey/results/real_feature_tables/sdss_compact_features.csv": 366
+  },
+  "examined_id_union_size": 551,
+  "surveys": {
+    "SDSS-II": {
+      "counts": {
+        "head_total": 10258,
+        "not_secure_eligible": 9673,
+        "secure_eligible": 585,
+        "secure_examined": 366,
+        "secure_unexamined": 219
+      },
+      "secure_unexamined_by_zbin_and_griz_support": {
+        "z_lt_0.05": {
+          "griz_4_of_4": 29,
+          "griz_3_of_4": 2
+        },
+        "z_0.05_0.30": {
+          "griz_3_of_4": 102,
+          "griz_le_2_of_4": 2
+        },
+        "z_0.30_0.40": {
+          "griz_3_of_4": 61,
+          "griz_4_of_4": 13
+        },
+        "z_0.40_0.50": {
+          "griz_4_of_4": 2,
+          "griz_3_of_4": 7
+        },
+        "z_0.50_0.70": {
+          "griz_4_of_4": 1
+        }
+      },
+      "integrity": {
+        "reconstructed_primary_cohort_size": 366,
+        "expected_primary_cohort_size": 366,
+        "reconstructed_equals_prediction_table_ids": true,
+        "examined_ids_matching_this_survey": 366,
+        "examined_ids_beyond_primary_cohort": 0,
+        "pass": true
+      },
+      "secure_unexamined_id_list_sha256": "be8d7b1aec836208fdd23e17d2aad0ac373c89869aaea26fb3a3f5bd7818e01a"
+    },
+    "DES-SN5YR": {
+      "counts": {
+        "head_total": 19706,
+        "not_secure_eligible": 19292,
+        "secure_eligible": 414,
+        "secure_examined": 185,
+        "secure_unexamined": 229
+      },
+      "secure_unexamined_by_zbin_and_griz_support": {
+        "z_lt_0.05": {
+          "griz_4_of_4": 5
+        },
+        "z_0.05_0.30": {
+          "griz_3_of_4": 4,
+          "griz_le_2_of_4": 3
+        },
+        "z_0.30_0.40": {
+          "griz_4_of_4": 90,
+          "griz_3_of_4": 6,
+          "griz_le_2_of_4": 2
+        },
+        "z_0.40_0.50": {
+          "griz_4_of_4": 49,
+          "griz_3_of_4": 6
+        },
+        "z_0.50_0.70": {
+          "griz_4_of_4": 45,
+          "griz_3_of_4": 5,
+          "griz_le_2_of_4": 2
+        },
+        "z_ge_0.70": {
+          "griz_3_of_4": 5,
+          "griz_4_of_4": 6,
+          "griz_le_2_of_4": 1
+        }
+      },
+      "integrity": {
+        "reconstructed_primary_cohort_size": 185,
+        "expected_primary_cohort_size": 185,
+        "reconstructed_equals_prediction_table_ids": true,
+        "examined_ids_matching_this_survey": 185,
+        "examined_ids_beyond_primary_cohort": 0,
+        "pass": true
+      },
+      "secure_unexamined_id_list_sha256": "d4d1624049ca3018ef8d4174bfc1e72eeb3c837988265e86839ab2f6bb825192"
+    }
+  }
+}

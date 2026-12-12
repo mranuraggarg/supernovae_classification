@@ -1,9 +1,20 @@
 # Roadmap to a GO for the Confirmatory Instrument-Aware Transfer Test
 
-Version: 0.1.0 (planning draft)
-Drafted: 2026-12-12
+Version: 0.2.0 (planning draft)
+Drafted: 2026-12-12 (v0.1.0); revised 2026-12-12 (v0.2.0, see Section 8)
 Status: PLANNING DOCUMENT — NOT A FROZEN PREREGISTRATION
 Gate: NO-GO for confirmatory testing until Gates G0–G5 below are passed
+
+**Gate status (v0.2.0):**
+
+| Gate | Status | Record |
+|---|---|---|
+| G0 | **PASSED** 2026-12-12 | `docs/analysis/g0_integrity_audit_record.md` |
+| G1 | In progress: specification drafted, not frozen | `preregistration/robust_representation_specification.md` |
+| G2 | Not started; decision D1 open | — |
+| G3 | Not started; decision D2 open | — |
+| G4 | Availability counted; **pass/fail not yet decidable** (needs the G1 support rule and the G3 power target) | `results/confirmation_sample_availability/` |
+| G5 | Not started | — |
 
 This document defines what must be established before the central Phase 3 hypothesis can be tested confirmatorily. It freezes no analysis. Every threshold marked *to be fixed at G5* is a proposal and becomes binding only when recorded in the G5 freeze. Nothing here may be revised in response to target-survey label outcomes.
 
@@ -61,6 +72,14 @@ A gate failure is a recorded scientific outcome, not something to engineer aroun
 
 **Pass:** all items recorded; the extractor is reproducible without the external backup path; the metadata test shows zero feature dependence.
 **Fail:** any metadata dependence, or an unreproducible extractor. Stop; re-audit Stages 8C–9H before continuing.
+
+**Outcome (recorded in v0.2.0): G0 PASSED on 2026-12-12.** Evidence: `docs/analysis/g0_integrity_audit_record.md` and the audit JSONs in `results/historical_tier1_diagnostics/g0_integrity/` (commit `8caa3cf1`).
+
+- The in-repository `feature_pipeline/` is SHA-256-identical to the external backup (17 files) and rebuilds the SPCC (21,319), DES (185) and SDSS (366) feature tables bit-for-bit. The `--historical-root` default now points to the repository (commit `ea16d98c`).
+- 57,661 placeholder-metadata perturbations left all 16 features bit-identical.
+- Type-code mappings match the release documentation. Every local SPCC record gives 21,319; no 21,318 record exists. No prediction set contains tied scores, so the AP formula choice is immaterial. No cohort observation has a finite FLUXCALERR ≤ 0, so the two FLUXCALERR rules are equivalent on all current cohorts.
+- The findings record was renamed to `docs/analysis/stage9_transfer_diagnostics_assessment.md` (commit `9b432e29`).
+- Carried forward: two documentation discrepancies (DES SNTYPE 39 count and the undocumented SNTYPE 101; SDSS Table 3 counts) still need a manual check against the published release notes. They do not affect any mapping used so far, but they must be closed before the G4 sample definition is frozen, because label-field provenance must be exact there. G1 must state one FLUXCALERR rule for all surveys (G0 record Section 7).
 
 ---
 
@@ -169,6 +188,36 @@ Whichever option is chosen, the spectral library used inside T must be class-agn
 
 **Deliverables:** `scripts/audit_confirmation_sample_availability.py`; `preregistration/confirmation_sample_definition.md` with the hashed object list.
 
+**Availability count (recorded in v0.2.0, 2026-12-12).** Script: `scripts/audit_confirmation_sample_availability.py`; outputs `results/confirmation_sample_availability/g4_availability_counts.json` and `g4_availability_audit.json`.
+
+- **Label fields read:** only `SNTYPE` in each survey HEAD table (SDSS read 2026-12-12T13:40:37Z, DES 13:40:40Z). Each value was converted at once to a single boolean, membership in the frozen secure code set with the Ia and CC codes pooled (7 SDSS codes, 6 DES codes). No class, subtype, Ia/CC count or label value was derived, stored or reported. No classifier or feature extractor was run. From earlier result tables only `object_id` was read.
+- **Examined objects:** the union of all earlier result tables is exactly the 551 cohort objects (366 SDSS + 185 DES). The script reconstructed both cohorts from the frozen rules and matched the prediction tables.
+
+| Survey | HEAD objects | Secure (pooled) | Already examined | Secure and unexamined | Unexamined ID list SHA-256 |
+|---|---|---|---|---|---|
+| SDSS-II | 10,258 | 585 | 366 | 219 | `be8d7b1a…7818e01a` |
+| DES-SN5YR | 19,706 | 414 | 185 | 229 | `d4d16240…bb825192` |
+
+Secure, unexamined objects by heliocentric redshift and by the number of griz bands with at least one SNR ≥ 3 observation (the Stage 8 support statistic, used here only for counting):
+
+| z bin | SDSS 4/4 | SDSS 3/4 | SDSS ≤2/4 | DES 4/4 | DES 3/4 | DES ≤2/4 |
+|---|---|---|---|---|---|---|
+| < 0.05 | 29 | 2 | 0 | 5 | 0 | 0 |
+| 0.05–0.30 | 0 | 102 | 2 | 0 | 4 | 3 |
+| 0.30–0.40 | 13 | 61 | 0 | 90 | 6 | 2 |
+| 0.40–0.50 | 2 | 7 | 0 | 49 | 6 | 0 |
+| 0.50–0.70 | 1 | 0 | 0 | 45 | 5 | 2 |
+| ≥ 0.70 | 0 | 0 | 0 | 6 | 5 | 1 |
+| **Total** | **45** | **172** | **2** | **195** | **26** | **8** |
+
+**Status: G4 cannot pass or fail yet.** Inside the earlier common support (0.05 ≤ z ≤ 0.30) almost nothing untouched remains with four-band support: the 102 SDSS objects there have only three bands, and DES has 7 objects in total. The untouched DES objects lie mostly at 0.30 ≤ z ≤ 0.70, where SDSS depth is poor. Which objects count depends on the G1 support rule and on the redshift range the G1 representation can support, and whether the sample is large enough depends on the G3 power target.
+
+**Label discipline for what follows:**
+
+- The **Ia/CC split of the untouched candidates has not been read.** It will be read **once**, for the chosen sample only, after the G1 support rule and redshift range and the G3 power target are fixed and recorded. The read will be logged as above.
+- The G1 support rule must be fixed before any feature of an untouched object is computed or inspected.
+- When this revision was written, no target-label information beyond the pooled secure flag was available for any untouched object. The investigator has seen only the label-free counts above. Any choice of support rule or redshift range made after this revision is made with knowledge of these availability counts, but with no class information; the G1 specification must say so.
+
 ---
 
 ### G5 — Preregistration freeze, then GO
@@ -221,3 +270,10 @@ Any result from an analysis not in the freeze is reported as exploratory.
 ## 8. Change control
 
 This draft may be revised until G5. Each revision increments the version, records the date and reason, and states whether any target-survey label information was available when it was made. After G5 the confirmatory protocol is immutable, and amendments follow the Stage 3C amendment-and-attestation procedure.
+
+### Revision log
+
+| Version | Date | Reason | Target-label information available when revised |
+|---|---|---|---|
+| 0.1.0 | 2026-12-12 | Initial planning draft | Labels of the 551 examined cohort objects (Stages 8C–9H), already exploratory. None for any other object. |
+| 0.2.0 | 2026-12-12 | Record G0 as passed; record the G4 availability count and the label-reading rule for the confirmation sample; add the gate status table. No gate criterion, endpoint or decision rule was changed. | As for 0.1.0, plus the pooled secure-type flag (Ia and CC not distinguished) for all HEAD objects, used only for the counts in G4. No Ia/CC information for any untouched object. |

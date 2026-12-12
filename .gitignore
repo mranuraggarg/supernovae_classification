@@ -115,3 +115,13 @@ phase3_real_survey/results/*
 !phase3_real_survey/results/historical_tier1_diagnostics/
 !phase3_real_survey/results/historical_tier1_diagnostics/**
 .DS_Store
+
+# Keep the Gate G4 availability count (label-free; pooled secure flag only).
+!phase3_real_survey/results/confirmation_sample_availability/
+!phase3_real_survey/results/confirmation_sample_availability/**
+
+# Keep the Gate G1 representation self-test (synthetic data only).
+!phase3_real_survey/results/g1_robust_representation/
+phase3_real_survey/results/g1_robust_representation/*
+!phase3_real_survey/results/g1_robust_representation/self_test/
+!phase3_real_survey/results/g1_robust_representation/self_test/**

@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-12-12T13:40:41.935319+00:00",
+  "label_fields_read": [
+    {
+      "survey": "SDSS-II",
+      "file": "phase3_real_survey/data/raw/sdss/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS_HEAD.FITS",
+      "column": "SNTYPE",
+      "use": "boolean membership in frozen secure code set (Ia and CC codes pooled); class never derived",
+      "secure_code_set_size": 7,
+      "read_at_utc": "2026-12-12T13:40:37.496011+00:00"
+    },
+    {
+      "survey": "DES-SN5YR",
+      "file": "phase3_real_survey/data/raw/des/DES-SN5YR-1.2/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES_HEAD.FITS.gz",
+      "column": "SNTYPE",
+      "use": "boolean membership in frozen secure code set (Ia and CC codes pooled); class never derived",
+      "secure_code_set_size": 6,
+      "read_at_utc": "2026-12-12T13:40:40.534871+00:00"
+    }
+  ],
+  "label_values_stored_or_reported": false,
+  "class_counts_reported": false,
+  "classifier_executed": false,
+  "feature_extractor_executed": false,
+  "threshold_tuned": false,
+  "inputs_sha256": {
+    "phase3_real_survey/scripts/validate_primary_cohort.py": "9e381df777a4495355637298f1fef74c34fb932788ab79c7ba80c13319b03b33",
+    "phase3_real_survey/scripts/audit_confirmation_sample_availability.py": "3f661eb50b34a5b134842126d93ab3ffceaa5d7cbb49aa9aa82b418d9e1ecff8",
+    "phase3_real_survey/data/raw/sdss/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS_HEAD.FITS": "488ed81fb93b7e783e34cf48ed66252d39556c56617b4ec32ab06e56ef0ca0ea",
+    "phase3_real_survey/data/raw/sdss/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS_PHOT.FITS": "3c88f726182690df24858de35793a5e1c70155a7a4835ec762dd57a301c96152",
+    "phase3_real_survey/results/historical_tier1_sdss/stage9d/individual_predictions.csv": "6ceac0f3deb613e671f6a3ee646771b811f0b09a562c5ac8732e9d93eed57754",
+    "phase3_real_survey/data/raw/des/DES-SN5YR-1.2/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES_HEAD.FITS.gz": "08c1fb41dfe8b4e8a969f205144f94c9f6838a1a895a0fedc75b837fb87fd00a",
+    "phase3_real_survey/data/raw/des/DES-SN5YR-1.2/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES_PHOT.FITS.gz": "10248f0364e90f88626ef19cf5ecf052500bbcbfd27f14f8b94cf8ffbc7dd01c",
+    "phase3_real_survey/results/historical_tier1_des/stage8c/individual_predictions.csv": "1d60ad1eec9b1557b1e1e9479e6bc5ca8ea0d89cc76dd041b91ae696fae14233",
+    "phase3_real_survey/data/raw/sdss/SDSS_dataRelease-snana/SDSS_allCandidates+BOSS/SDSS_allCandidates+BOSS.IGNORE": "42813453b0333e5fa54ddf9e3dd51a6b75ebaaf5fdb0b6a358200fecd06b43e5"
+  },
+  "outputs_sha256": {
+    "g4_availability_counts.json": "7c929eb0a64b099d12118bc6bfe1950a6678fc689724a4a3c887d5c0c083d88e"
+  },
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.4.2",
+    "pandas": "3.0.3",
+    "astropy": "8.0.1"
+  }
+}
