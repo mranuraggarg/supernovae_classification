@@ -1,0 +1,23 @@
+{
+  "stage": "9D frozen SPCC-to-SDSS-II direct transfer",
+  "classifier_retrained": false,
+  "preprocessing_refitted": false,
+  "threshold": 0.5,
+  "model_sha256": "b961bd8f756e7d5976a22dcf549a7ed3873096caff777b7dc811c53ec885967f",
+  "preprocessing_sha256": "9fcb70e1a068f0a3d84d63f8bed948e625205c89530de28f4a88bbd79f9cccf6",
+  "sdss_features_sha256": "d89e19222fd3e35dd4955483b71dcb7a128e7be4eebf9d715b0e9442d2e22e48",
+  "des_features_sha256": "f2968b811482d84ad0c9a9d2b1134dd99af400ae42fc22da7007fd86d31af7e0",
+  "des_reference_sha256": "1d60ad1eec9b1557b1e1e9479e6bc5ca8ea0d89cc76dd041b91ae696fae14233",
+  "des_reproduction_max_abs_probability_difference": 2.220446049250313e-16,
+  "des_reproduction_tolerance": 1e-06,
+  "sdss_objects": 366,
+  "sdss_Ia": 305,
+  "sdss_CC": 61,
+  "confusion_matrix": {
+    "TN": 59,
+    "FP": 2,
+    "FN": 197,
+    "TP": 108
+  },
+  "individual_predictions_sha256": "6ceac0f3deb613e671f6a3ee646771b811f0b09a562c5ac8732e9d93eed57754"
+}

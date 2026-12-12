@@ -1,0 +1,51 @@
+{
+  "stage": "SDSS-II historical Tier-1 feature extraction",
+  "classifier_executed": false,
+  "sdss_labels_used_as_features": false,
+  "spectroscopic_labels_used_for_cohort_selection_only": true,
+  "feature_count": 16,
+  "features": [
+    "z_peak_flux",
+    "r_mean_flux",
+    "peak_color_g_minus_r",
+    "i_peak_flux",
+    "peak_color_r_minus_i",
+    "peak_color_i_minus_z",
+    "g_mean_flux",
+    "r_peak_flux",
+    "z_std_flux",
+    "i_amplitude",
+    "i_std_flux",
+    "time_span",
+    "z_time_of_peak",
+    "i_time_of_peak",
+    "r_time_of_peak",
+    "r_std_flux"
+  ],
+  "cohort_count": 366,
+  "class_counts": {
+    "Ia": 305,
+    "CC": 61
+  },
+  "successful_extractions": 366,
+  "failed_extractions": [],
+  "all_features_finite": true,
+  "negative_flux_observations_retained": 4512,
+  "low_snr_observations_retained": 15639,
+  "total_feature_input_observations": 30828,
+  "sdss_ignore": {
+    "parsed": 152,
+    "applied": 149,
+    "absent_release_cid": 3,
+    "unmatched_present": 0,
+    "ambiguous": 0,
+    "maximum_delta_days": 0.0022539999990840442
+  },
+  "historical_root": "/Volumes/AstroSSD/share/github/supernovae_classification.backup.20260510-200046",
+  "inputs_sha256": {
+    "head": "488ed81fb93b7e783e34cf48ed66252d39556c56617b4ec32ab06e56ef0ca0ea",
+    "phot": "3c88f726182690df24858de35793a5e1c70155a7a4835ec762dd57a301c96152",
+    "ignore": "42813453b0333e5fa54ddf9e3dd51a6b75ebaaf5fdb0b6a358200fecd06b43e5"
+  },
+  "feature_table_sha256": "d89e19222fd3e35dd4955483b71dcb7a128e7be4eebf9d715b0e9442d2e22e48"
+}

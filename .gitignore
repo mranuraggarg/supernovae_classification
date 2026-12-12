@@ -102,3 +102,7 @@ phase3_real_survey/results/*
 !phase3_real_survey/results/stage3c_step5_statistical_analysis/
 !phase3_real_survey/results/stage3c_step5_statistical_analysis/stage3c_step5_analysis.json
 !phase3_real_survey/results/stage3c_step5_statistical_analysis/stage3c_step5_analysis_manifest.json
+
+# Keep the frozen SPCC -> SDSS-II direct-transfer records (Stages 9C/9D).
+!phase3_real_survey/results/historical_tier1_sdss/
+!phase3_real_survey/results/historical_tier1_sdss/**
