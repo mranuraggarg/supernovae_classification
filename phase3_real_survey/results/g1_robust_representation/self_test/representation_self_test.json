@@ -45,6 +45,10 @@
       "n_total": 20,
       "pass": true
     },
+    "rejection_stage": {
+      "pass": true,
+      "stage_missing_band_4rule": "support"
+    },
     "season_choice": {
       "pass": true,
       "season_index": 1
@@ -53,6 +57,23 @@
       "pass": true,
       "reason": "too_few_supported_bands",
       "status": "rejected"
+    },
+    "support_rule_three_bands": {
+      "missing_i_nan_features": [
+        "color_i_minus_z_ref",
+        "color_r_minus_i_ref",
+        "dcolor_i_minus_z_late",
+        "dcolor_r_minus_i_late",
+        "tau_fall_i"
+      ],
+      "missing_i_status": "accepted",
+      "missing_z_nan_features": [
+        "color_i_minus_z_ref",
+        "dcolor_i_minus_z_late",
+        "tau_fall_z"
+      ],
+      "missing_z_status": "accepted",
+      "pass": true
     }
   },
   "classifier_executed": false,
@@ -77,13 +98,13 @@
     ],
     "USE_REST_FRAME_TIME": true
   },
-  "created_utc": "2026-12-12T13:59:47.157720+00:00",
+  "created_utc": "2026-12-12T14:33:43.706245+00:00",
   "labels_read": false,
   "mode": "synthetic_self_test",
   "real_survey_data_read": false,
   "script": "extract_robust_representation.py",
-  "script_sha256": "a964acb6e6a4ef298a9a96f5da7805e44455cf794d526492224170f5a5ff2c59",
-  "spec_version": "0.1.0-draft",
+  "script_sha256": "6cae1c29878fa7f49491e3b6fcb62a02dbb7945a19d64e93a749cf6c28068f0a",
+  "spec_version": "0.2.0",
   "truth": {
     "features": {
       "color_g_minus_r_ref": 0.4132986745660633,

@@ -49,7 +49,7 @@ import numpy as np
 import scipy
 from scipy.optimize import least_squares
 
-SPEC_VERSION = "0.1.0-draft"
+SPEC_VERSION = "0.2.0"
 
 BANDS = ("g", "r", "i", "z")
 
@@ -86,6 +86,27 @@ FEATURE_NAMES = (
 COLOR_PAIRS = (("g", "r"), ("r", "i"), ("i", "z"))
 
 
+# Rejection reasons by stage (DG1-11 denominators): "support" = the object is
+# not observed well enough under the support rule (an observational limit);
+# "extraction" = supported, but the fit or feature construction failed (a
+# methodological limit).
+SUPPORT_REASONS = frozenset({"invalid_redshift", "no_valid_observations",
+                             "required_band_unsupported", "too_few_supported_bands"})
+EXTRACTION_REASONS = frozenset({"too_few_observations_for_model", "fit_not_converged",
+                                "fit_parameter_at_bound", "reference_epoch_undefined",
+                                "reference_epoch_not_bracketed"})
+
+
+def rejection_stage(reason):
+    if reason is None:
+        return None
+    if reason in SUPPORT_REASONS:
+        return "support"
+    if reason in EXTRACTION_REASONS:
+        return "extraction"
+    raise ValueError(f"Unclassified rejection reason {reason}")
+
+
 @dataclass
 class ExtractionResult:
     status: str
@@ -98,6 +119,7 @@ class ExtractionResult:
         return {
             "status": self.status,
             "reason": self.reason,
+            "stage": rejection_stage(self.reason),
             "features": self.features,
             "uncertainties": self.uncertainties,
             "qc": self.qc,
@@ -159,6 +181,13 @@ def band_support(band, flux, fluxerr):
     counts = {b: int(np.sum((band == b) & (snr >= DETECTION_SNR))) for b in BANDS}
     supported = [b for b in BANDS if counts[b] >= MIN_DETECTIONS_PER_BAND]
     return counts, supported
+
+
+def season_score_dominance(flux, fluxerr):
+    """Largest single-observation share of the season score (1 = one point decides it)."""
+    terms = np.clip(flux / fluxerr, 0.0, None) ** 2
+    total = float(np.sum(terms))
+    return float(np.max(terms) / total) if total > 0 else float("nan")
 
 
 # ---------------------------------------------------------------------------
@@ -297,7 +326,15 @@ def delta_method(theta, cov, fit_bands, redshift):
 # ---------------------------------------------------------------------------
 # Public entry point
 # ---------------------------------------------------------------------------
-def extract(mjd, band, flux, fluxerr, redshift: float) -> ExtractionResult:
+def extract(mjd, band, flux, fluxerr, redshift: float,
+            min_supported_bands: int | None = None) -> ExtractionResult:
+    """
+    min_supported_bands overrides MIN_SUPPORTED_BANDS (DG1-1: 3 or 4), so the
+    G1 factorial can evaluate both support rules on identical light curves.
+    """
+    min_bands = MIN_SUPPORTED_BANDS if min_supported_bands is None else int(min_supported_bands)
+    if min_bands not in (3, 4):
+        raise ValueError("min_supported_bands must be 3 or 4")
     if not (np.isfinite(redshift) and redshift >= 0.0):
         return ExtractionResult("rejected", "invalid_redshift")
     mjd, band, flux, fluxerr, n_dropped = clean_observations(mjd, band, flux, fluxerr)
@@ -312,13 +349,15 @@ def extract(mjd, band, flux, fluxerr, redshift: float) -> ExtractionResult:
                "season_score": scores[best]})
     inside = (mjd >= season[0]) & (mjd <= season[1])
     mjd, band, flux, fluxerr = mjd[inside], band[inside], flux[inside], fluxerr[inside]
+    qc["season_score_max_point_share"] = season_score_dominance(flux, fluxerr)
+    qc["min_supported_bands"] = min_bands
 
     counts, supported = band_support(band, flux, fluxerr)
     qc["detections_per_band"] = counts
     qc["supported_bands"] = supported
     if any(b not in supported for b in REQUIRED_BANDS):
         return ExtractionResult("rejected", "required_band_unsupported", qc=qc)
-    if len(supported) < MIN_SUPPORTED_BANDS:
+    if len(supported) < min_bands:
         return ExtractionResult("rejected", "too_few_supported_bands", qc=qc)
 
     fit_bands = [b for b in BANDS if b in supported]
@@ -459,6 +498,23 @@ def self_test(outdir: Path) -> dict:
     res_noz = extract(m[keep], b_[keep], f[keep], e[keep], z)
     checks["support_rule_missing_band"] = {"status": res_noz.status, "reason": res_noz.reason,
                                            "pass": (res_noz.status == "rejected") == (MIN_SUPPORTED_BANDS == 4)}
+
+    # (e2) 3-band rule: a missing z band is accepted and only z-dependent features are missing;
+    #      a missing i band removes r-i, i-z, their late changes and tau_fall_i
+    res3 = extract(m[keep], b_[keep], f[keep], e[keep], z, min_supported_bands=3)
+    keep_i = b_ != "i"
+    res3i = extract(m[keep_i], b_[keep_i], f[keep_i], e[keep_i], z, min_supported_bands=3)
+    miss_z = sorted(k for k, v in res3.features.items() if not np.isfinite(v)) if res3.status == "accepted" else None
+    miss_i = sorted(k for k, v in res3i.features.items() if not np.isfinite(v)) if res3i.status == "accepted" else None
+    checks["support_rule_three_bands"] = {
+        "missing_z_status": res3.status, "missing_z_nan_features": miss_z,
+        "missing_i_status": res3i.status, "missing_i_nan_features": miss_i,
+        "pass": bool(miss_z == ["color_i_minus_z_ref", "dcolor_i_minus_z_late", "tau_fall_z"]
+                     and miss_i == ["color_i_minus_z_ref", "color_r_minus_i_ref", "dcolor_i_minus_z_late",
+                                    "dcolor_r_minus_i_late", "tau_fall_i"]),
+    }
+    checks["rejection_stage"] = {"stage_missing_band_4rule": res_noz.as_dict()["stage"],
+                                 "pass": res_noz.as_dict()["stage"] == "support"}
 
     # (f) a faint event is rejected or carries larger uncertainties, never silently precise
     sig_faint = {b: 400.0 for b in BANDS}
