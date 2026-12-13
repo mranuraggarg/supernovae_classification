@@ -98,13 +98,13 @@
     ],
     "USE_REST_FRAME_TIME": true
   },
-  "created_utc": "2026-12-12T14:33:43.706245+00:00",
+  "created_utc": "2026-12-13T03:02:42.411019+00:00",
   "labels_read": false,
   "mode": "synthetic_self_test",
   "real_survey_data_read": false,
   "script": "extract_robust_representation.py",
-  "script_sha256": "6cae1c29878fa7f49491e3b6fcb62a02dbb7945a19d64e93a749cf6c28068f0a",
-  "spec_version": "0.2.0",
+  "script_sha256": "8d8e96a87cf48192b917fd931ce55a9cbca15f0c459308ac1b89f8acd0bbab84",
+  "spec_version": "0.3.0",
   "truth": {
     "features": {
       "color_g_minus_r_ref": 0.4132986745660633,

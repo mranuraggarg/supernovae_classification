@@ -1,6 +1,6 @@
 # Gate G1 — Robust representation specification
 
-Version: 0.2.0 (FREEZE CANDIDATE for the primary Hsiao07 factorial)
+Version: 0.3.0 (post-hoc amendment of the representation and regime rule; see Section 11, which overrides earlier sections where they differ)
 Drafted: 2026-12-12 (v0.1.0); revised 2026-12-12 (v0.2.0)
 Status: **Decisions resolved by the investigator on 2026-12-12. The primary factorial is frozen by the freeze record `preregistration/g1_freeze_record_primary.json`, which holds the SHA-256 of this file, the scripts, the frozen design and the inputs.** The SALT3 sensitivity design (Section 7) is pre-registered here, before any primary output is viewed; its code is written and frozen separately before it runs.
 Roadmap: `preregistration/hypothesis_test_go_roadmap.md` v0.3.0, Gate G1
@@ -239,9 +239,27 @@ Tests with known behaviour (handover step 5), all on the final code:
 - Sharding: two shards reproduce the single run record for record.
 - `--mode production` refuses to run unless the design JSON is marked `FROZEN`.
 
+
+## 11. Amendment v0.3.0 (2026-12-13): post-hoc, after the v0.2.0 primary result
+
+**Why.** The frozen v0.2.0 primary factorial was a G1 NO-GO: the extraction regime (Section 6.2) was empty under both support rules (best extraction reliability about 0.93 for Ia and 0.4 to 0.7 for CC). That result stands as recorded in `results/g1_robust_representation/factorial_production_primary/`. A label-free diagnostic found that the rejections were dominated by fitted timescales at their bounds (mostly CC τ_fall in i and z, and τ_rise), and that the remaining Ia losses were mainly an r-band maximum outside the season's r-band data (SDSS) and missing r detections (DES). The investigator approved this amendment ("yes option 2", then "yes" to the proposal below).
+
+**Information state.** This amendment was made **after seeing v0.2.0 simulation output** (denominators, rejection reasons, and a small diagnostic re-run with the amended code). No real-survey label, photometry or untouched-object feature was read. It is a post-hoc change and must be reported as such.
+
+**Changes.**
+1. *Censored timescales (Section 3.3).* Only t₀ or an amplitude at a bound rejects the object. A timescale (τ_rise or τ_fall,b) at a bound is censored: the fit is kept; that timescale feature and the late colours using band b are missing; reference colours are kept. The t_ref bracketing rule still applies.
+2. *Loss classification (Sections 3.3 and 5).* "Too few observations for the model" becomes a support-stage loss. A new pre-fit, label-free support condition, **peak coverage**: the brightest r-band point of the chosen season must have an r-band observation before it and one after it (`peak_not_covered` otherwise).
+3. *Regime rule (Section 6.2, replaces the Ia overall-yield condition).* A redshift is in the regime if, in SSS and DDD: extraction reliability ≥ 95% for Ia and for CC_pooled (weighted), and the Ia **band-support rate** (fraction of all objects with r supported and at least the rule's number of supported bands) ≥ 95%. Peak-coverage and too-few-points losses are reported separately by class and redshift with no threshold.
+4. Everything else in Sections 4 to 7 is unchanged, including all C1 to C5 numbers, the support-rule selection, the interpretation table, the SALT3 and donor sensitivities, and the random-number namespace: the v0.3.0 run simulates exactly the same objects, LIBIDs and noise as v0.2.0, so the two differ only in extraction and the regime rule.
+
+**Tests on the amended code.** Extractor self-test 10/10 pass. Known-behaviour (noise-free) run unchanged: median |E_P − true ΔP| = 0.008 mag, pass. Diagnostic (60 Ia and 2 per CC template at z = 0.05, 0.2 and 0.4): extraction reliability 0.95 to 1.00 for Ia and CC in both pure cells; peak-coverage losses about 0 to 10%; Ia band support 0.92 to 1.00 at the low redshifts.
+
+**Superseded.** The SALT3 v0.2.0 sensitivity run stopped incomplete when the session ended (no manifests). It is not used. The SALT3 and donor sensitivities are re-frozen against v0.3.0.
+
 ## 10. Change log
 
 | Version | Date | Change | Target-label information available |
 |---|---|---|---|
 | 0.1.0 | 2026-12-12 | First draft | As stated in v0.1.0 |
 | 0.2.0 | 2026-12-12 | Decisions resolved from the investigator's handover and answers: Ia luminosity sourced (DG1-8); revised DG1-11 with interactions, two denominators, direction-specific detectability and multiple-comparison control; support-rule comparison and selection pre-registered (DG1-1); redshift grid extended to 0.02–0.70 and realizations doubled (DG1-2, DG1-12); diverse-Ia SALT3 sensitivity and alternative-donor sensitivity pre-registered (DG1-7, DG1-9); within-class framing; missing-band table corrected; known-behaviour E_N finding recorded | Unchanged: no Ia/CC information about any untouched object; label-free G4 counts used in the support-rule selection |
+| 0.3.0 | 2026-12-13 | Post-hoc amendment after the v0.2.0 NO-GO (Section 11): censored timescales, loss classification with a peak-coverage support condition, regime rule on Ia band support instead of Ia overall yield | v0.2.0 simulation output seen; no real-survey labels or untouched-object features |

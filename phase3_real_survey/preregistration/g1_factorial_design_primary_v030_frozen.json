@@ -1,0 +1,82 @@
+{
+  "status": "FROZEN",
+  "spec_version": "0.3.0",
+  "redshift_grid": [
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "realizations_per_template_redshift": {
+    "Ia": 800,
+    "CC": 40
+  },
+  "ia_model": {
+    "name": "Hsiao07",
+    "M_B_vega": -19.25,
+    "sigma_M": 0.5,
+    "source": "Richardson et al. 2014, AJ 147, 118 (arXiv:1403.5755), Table 1, normal Ia, bias-corrected, N=239, H0=70",
+    "vega_spectrum": "standards/alpha_lyr_stis_010.dat",
+    "vega_B_magnitude": 0.0,
+    "rest_filter": "filters/Bessell90/Bessell90_K09/B.dat"
+  },
+  "cc_model": {
+    "library": "NON1ASED.V19_CC_noHostXT",
+    "population": [
+      "sim_ii_v19_li11revised_nodust.input",
+      "sim_ibc_v19_li11revised_nodust.input"
+    ]
+  },
+  "cosmology": {
+    "H0": 70.0,
+    "Om0": 0.3
+  },
+  "des_sbmag_values": [
+    22.5,
+    24.5,
+    26.5
+  ],
+  "condition_donor_rule": "same_band_cyclic",
+  "common_random_numbers": true,
+  "noise_scale": 1.0,
+  "criteria": {
+    "primary_features": [
+      "color_g_minus_r_ref",
+      "color_r_minus_i_ref",
+      "color_i_minus_z_ref"
+    ],
+    "class_groups": [
+      "Ia",
+      "CC_pooled"
+    ],
+    "detectability_factor": 3.0,
+    "separation_ratio": 0.5,
+    "interaction_ratio": 0.5,
+    "extraction_rule": "reliability_with_ia_band_support_regime",
+    "extraction_threshold": 0.95,
+    "recovery_max_abs_bias_mag": 0.05,
+    "coverage_68_range": [
+      0.6,
+      0.8
+    ],
+    "min_regime_points_with_targets": 2
+  },
+  "run_label": "primary_v030",
+  "provenance": {
+    "specification": "preregistration/robust_representation_specification.md v0.3.0 (Section 11)",
+    "roadmap": "preregistration/hypothesis_test_go_roadmap.md v0.4.0",
+    "frozen_on": "2026-12-13",
+    "approval": "Investigator, 2026-12-13: 'yes option 2', 'take 2', 'yes' (v0.3.0 proposal incl. regime-rule change)",
+    "post_hoc": "Amended after seeing v0.2.0 G1 simulation output; no real-survey labels"
+  }
+}

@@ -58,7 +58,7 @@ PIPPIN_SIM = (REPO / "phase3_real_survey/data/raw/des/DES-SN5YR-1.2/"
               "7_PIPPIN_FILES/base_files/sim")
 G4_COUNTS = REPO / "phase3_real_survey/results/confirmation_sample_availability/g4_availability_counts.json"
 
-NAMESPACE = "phase3-g1-factorial-v0"
+NAMESPACE = "phase3-g1-factorial-v0"  # unchanged in v0.3.0: same objects, LIBIDs and noise as v0.2.0
 SURVEYS = ("SDSS-II", "DES-SN5YR")
 SHORT = {"SDSS-II": "S", "DES-SN5YR": "D"}
 BANDS = ("g", "r", "i", "z")
@@ -81,7 +81,7 @@ STAGE3C_POOL_SHA256 = {
 # ---------------------------------------------------------------------------
 DRAFT_DESIGN = {
     "status": "DRAFT",
-    "spec_version": "0.2.0",
+    "spec_version": "0.3.0",
     "redshift_grid": [0.02, 0.03, 0.04, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60, 0.70],
     "realizations_per_template_redshift": {"Ia": 800, "CC": 40},
     "ia_model": {
@@ -106,7 +106,7 @@ DRAFT_DESIGN = {
         "detectability_factor": 3.0,
         "separation_ratio": 0.5,
         "interaction_ratio": 0.5,
-        "extraction_rule": "reliability_with_ia_yield_regime",
+        "extraction_rule": "reliability_with_ia_band_support_regime",
         "extraction_threshold": 0.95,
         "recovery_max_abs_bias_mag": 0.05,
         "coverage_68_range": [0.60, 0.80],
@@ -631,7 +631,8 @@ def summarize(path: Path, design: dict | None = None, n_boot: int = 2000) -> dic
     for rule in SUPPORT_RULES:
         rk = f"rule{rule}"
         den = defaultdict(lambda: {"total": 0, "supported": 0, "accepted": 0, "wgt_total": 0.0,
-                                   "wgt_supported": 0.0, "wgt_accepted": 0.0})
+                                   "wgt_supported": 0.0, "wgt_accepted": 0.0, "band_supported": 0,
+                                   "peak_not_covered": 0, "too_few_points": 0})
         missing = defaultdict(lambda: defaultdict(int))  # accepted objects by missing band (DG1-1)
         by_obj = defaultdict(dict)
         truth_obj = defaultdict(dict)
@@ -647,6 +648,11 @@ def summarize(path: Path, design: dict | None = None, n_boot: int = 2000) -> dic
                 d = den[(r["cell"], g, r["redshift"])]
                 d["total"] += 1
                 d["wgt_total"] += w
+                if res["reason"] not in ("required_band_unsupported", "too_few_supported_bands",
+                                         "no_valid_observations", "invalid_redshift"):
+                    d["band_supported"] += 1
+                d["peak_not_covered"] += int(res["reason"] == "peak_not_covered")
+                d["too_few_points"] += int(res["reason"] == "too_few_observations_for_model")
                 if res["stage"] != "support":
                     d["supported"] += 1
                     d["wgt_supported"] += w
@@ -672,6 +678,9 @@ def summarize(path: Path, design: dict | None = None, n_boot: int = 2000) -> dic
             denominators.append({
                 "cell": cell, "group": g, "redshift": z, **{k: d[k] for k in ("total", "supported", "accepted")},
                 "support_rate": d["supported"] / d["total"] if d["total"] else None,
+                "band_support_rate": d["band_supported"] / d["total"] if d["total"] else None,
+                "peak_not_covered_rate": d["peak_not_covered"] / d["total"] if d["total"] else None,
+                "too_few_points_rate": d["too_few_points"] / d["total"] if d["total"] else None,
                 "extraction_reliability": d["accepted"] / d["supported"] if d["supported"] else None,
                 "overall_yield": d["accepted"] / d["total"] if d["total"] else None,
                 "wgt_support_rate": d["wgt_supported"] / d["wgt_total"] if d["wgt_total"] else None,
@@ -771,6 +780,10 @@ def evaluate_criteria(rule_out, crit, rule):
                 if crit["extraction_rule"] == "overall_yield":
                     key = "wgt_overall_yield" if g == "CC_pooled" else "overall_yield"
                 if d[key] is None or d[key] < crit["extraction_threshold"]:
+                    ok = False
+            if crit["extraction_rule"] == "reliability_with_ia_band_support_regime":
+                d = den.get((cell, "Ia", z))
+                if d is None or d["band_support_rate"] is None or d["band_support_rate"] < crit["extraction_threshold"]:
                     ok = False
             if crit["extraction_rule"] == "reliability_with_ia_yield_regime":
                 d = den.get((cell, "Ia", z))

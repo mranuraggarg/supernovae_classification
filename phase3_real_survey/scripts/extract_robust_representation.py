@@ -49,7 +49,7 @@ import numpy as np
 import scipy
 from scipy.optimize import least_squares
 
-SPEC_VERSION = "0.2.0"
+SPEC_VERSION = "0.3.0"
 
 BANDS = ("g", "r", "i", "z")
 
@@ -90,9 +90,12 @@ COLOR_PAIRS = (("g", "r"), ("r", "i"), ("i", "z"))
 # not observed well enough under the support rule (an observational limit);
 # "extraction" = supported, but the fit or feature construction failed (a
 # methodological limit).
+# v0.3.0: "too_few_observations_for_model" and the pre-fit "peak_not_covered"
+# are observational (support) losses.
 SUPPORT_REASONS = frozenset({"invalid_redshift", "no_valid_observations",
-                             "required_band_unsupported", "too_few_supported_bands"})
-EXTRACTION_REASONS = frozenset({"too_few_observations_for_model", "fit_not_converged",
+                             "required_band_unsupported", "too_few_supported_bands",
+                             "too_few_observations_for_model", "peak_not_covered"})
+EXTRACTION_REASONS = frozenset({"fit_not_converged",
                                 "fit_parameter_at_bound", "reference_epoch_undefined",
                                 "reference_epoch_not_bracketed"})
 
@@ -368,6 +371,13 @@ def extract(mjd, band, flux, fluxerr, redshift: float,
     qc["n_params"] = n_params
     if mjd.size < MIN_POINTS_PER_PARAMETER * n_params + 1:
         return ExtractionResult("rejected", "too_few_observations_for_model", qc=qc)
+    # v0.3.0 peak coverage (label-free, pre-fit): the brightest r-band point of
+    # the season must have an r-band observation before it and one after it.
+    r_t, r_f = mjd[band == REFERENCE_BAND], flux[band == REFERENCE_BAND]
+    t_brightest = r_t[int(np.argmax(r_f))]
+    qc["peak_covered"] = bool(np.any(r_t < t_brightest) and np.any(r_t > t_brightest))
+    if not qc["peak_covered"]:
+        return ExtractionResult("rejected", "peak_not_covered", qc=qc)
 
     sol, n_fev, lo, hi = fit_joint_model(mjd, band, flux, fluxerr, fit_bands, season)
     dof = mjd.size - n_params
@@ -380,10 +390,26 @@ def extract(mjd, band, flux, fluxerr, redshift: float,
     qc["parameters_at_bound"] = [n for n, flag in zip(names, at_bound) if flag]
     if not sol.success:
         return ExtractionResult("rejected", "fit_not_converged", qc=qc)
-    if qc["parameters_at_bound"]:
+    # v0.3.0: only t0 or an amplitude at a bound rejects the object. A timescale
+    # at a bound is censored: the fit is kept, that timescale feature and the
+    # late colours using that band are set missing; reference colours are kept
+    # (t_ref must still be bracketed by r-band data, below).
+    hard = [n for n in qc["parameters_at_bound"] if n == "t0" or n.startswith("amp_")]
+    if hard:
         return ExtractionResult("rejected", "fit_parameter_at_bound", qc=qc)
+    censored = [n for n in qc["parameters_at_bound"] if n.startswith("log_tau")]
+    qc["censored_timescales"] = censored
 
     feats, t_ref, t_late = feature_vector(sol.x, fit_bands, redshift)
+    for n in censored:
+        if n == "log_tau_rise":
+            feats["tau_rise"] = float("nan")
+        else:
+            b = n[-1]
+            feats[f"tau_fall_{b}"] = float("nan")
+            for x, y in COLOR_PAIRS:
+                if b in (x, y):
+                    feats[f"dcolor_{x}_minus_{y}_late"] = float("nan")
     qc.update({"t_ref_mjd": t_ref, "t_late_mjd": t_late})
     if not np.isfinite(t_ref):
         return ExtractionResult("rejected", "reference_epoch_undefined", qc=qc)

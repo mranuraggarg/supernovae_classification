@@ -1,0 +1,41 @@
+{
+  "record": "G1 freeze v0.3.0 (post-hoc amendment): primary, alternative-donor and SALT3 sensitivity factorials",
+  "created_utc": "2026-12-13T03:03:18.022941+00:00",
+  "git_head_at_freeze": "9a72655ea44c53279c4ab5e7cdb839170956435d",
+  "approval": "Investigator, 2026-12-13: 'yes option 2', 'take 2', 'yes' (v0.3.0 proposal incl. regime-rule change)",
+  "post_hoc": "Amended after seeing v0.2.0 G1 simulation output; no real-survey labels",
+  "information_state": {
+    "v020_primary_output_seen": true,
+    "v030_production_output_seen": false,
+    "real_survey_labels_read": false,
+    "untouched_object_features_computed": false
+  },
+  "runs_authorized": {
+    "primary_v030": {
+      "design": "preregistration/g1_factorial_design_primary_v030_frozen.json",
+      "outdir": "phase3_real_survey/results/g1_robust_representation/factorial_production_primary_v030"
+    },
+    "donor_random_v030": {
+      "design": "preregistration/g1_factorial_design_donor_random_v030_frozen.json",
+      "outdir": "phase3_real_survey/results/g1_robust_representation/factorial_production_donor_random_v030"
+    },
+    "salt3_sensitivity_v030": {
+      "design": "preregistration/g1_factorial_design_salt3_sensitivity_v030_frozen.json",
+      "outdir": "phase3_real_survey/results/g1_robust_representation/factorial_production_salt3_sensitivity_v030"
+    }
+  },
+  "note": "Pass absolute --design and --outdir paths. Supersedes nothing in the v0.2.0 record, whose NO-GO stands.",
+  "repository_files_sha256": {
+    "phase3_real_survey/preregistration/robust_representation_specification.md": "c80c907e070a75f1cb4a81d1957737378ab5f4d68b7177d3ec261054fdcc8491",
+    "phase3_real_survey/preregistration/hypothesis_test_go_roadmap.md": "0a38e5a37d5b20362506357df1fcf62c266626e03a628de8e39bc88e0e16e4bc",
+    "phase3_real_survey/preregistration/g1_factorial_design_primary_v030_frozen.json": "433f47c625ec75b8f0045586bfc61674538d97dbfb3e13679898e1ec29da519f",
+    "phase3_real_survey/preregistration/g1_factorial_design_donor_random_v030_frozen.json": "29c2b2934dda7a8736926a80e74ed8ad9954abca756e31c49ad70faca1b6cd8f",
+    "phase3_real_survey/preregistration/g1_factorial_design_salt3_sensitivity_v030_frozen.json": "b18c4dad6a290f582418b93d45ed8c336d614a997e74bcea6e2e58ee892f23c1",
+    "phase3_real_survey/scripts/extract_robust_representation.py": "8d8e96a87cf48192b917fd931ce55a9cbca15f0c459308ac1b89f8acd0bbab84",
+    "phase3_real_survey/scripts/run_representation_operator_factorial.py": "5af48e7eeb5f0f2a3b56ed53311841ca04a4ae9272ab6c061bcd4453e9517ba0",
+    "phase3_real_survey/scripts/run_representation_salt3_sensitivity.py": "0ff7fe1ca1202e1e4209f6e69d0025482e1b7c5afc4f1eb225caa869e13fef16",
+    "phase3_real_survey/scripts/run_stage3c_production_monte_carlo.py": "da7f839a85ba5d0f081cde1fa2db3498debf4e8a6963118f6d83a6b0b6aab086",
+    "phase3_real_survey/results/confirmation_sample_availability/g4_availability_counts.json": "7c929eb0a64b099d12118bc6bfe1950a6678fc689724a4a3c887d5c0c083d88e",
+    "phase3_real_survey/results/g1_robust_representation/self_test/representation_self_test.json": "6c44ee81e7908e1591cd0a279b549c93d128b1e15b055a974c1d5fd5c288f90d"
+  }
+}
