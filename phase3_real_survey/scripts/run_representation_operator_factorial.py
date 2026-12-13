@@ -396,7 +396,7 @@ def run(design, mode, sndata: Path, outdir: Path, max_objects=None, shard=(0, 1)
     runner_path = SCRIPTS / "run_stage3c_production_monte_carlo.py"
     runner = load_module("stage3c_runner", runner_path)
     variance, sampling, uncertainty, passband = runner.variance, runner.sampling, runner.uncertainty, runner.passband
-    rr = load_module("robust_representation", SCRIPTS / "extract_robust_representation.py")
+    rr = load_module("robust_representation", SCRIPTS / design.get("extractor_script", "extract_robust_representation.py"))
 
     from astropy.cosmology import FlatLambdaCDM
     cosmo = FlatLambdaCDM(H0=design["cosmology"]["H0"], Om0=design["cosmology"]["Om0"])
@@ -551,6 +551,8 @@ def run(design, mode, sndata: Path, outdir: Path, max_objects=None, shard=(0, 1)
             "sdss_kcor": sha256_file(Path(sdss_kcor)),
             "stage3c_runner": sha256_file(runner_path),
             "extract_robust_representation.py": sha256_file(SCRIPTS / "extract_robust_representation.py"),
+            "extractor_script": design.get("extractor_script", "extract_robust_representation.py"),
+            "extractor_sha256": sha256_file(SCRIPTS / design.get("extractor_script", "extract_robust_representation.py")),
             "run_representation_operator_factorial.py": sha256_file(Path(__file__)),
             **lib_prov["pippin_population_sha256"],
             "non1a_list": lib_prov["non1a_list_sha256"],
