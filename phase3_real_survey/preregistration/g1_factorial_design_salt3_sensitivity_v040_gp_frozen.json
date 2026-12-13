@@ -1,0 +1,109 @@
+{
+  "status": "FROZEN",
+  "spec_version": "0.4.0",
+  "redshift_grid": [
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "realizations_per_template_redshift": {
+    "Ia": 800,
+    "CC": 40
+  },
+  "ia_model": {
+    "name": "SALT3.DES5YR",
+    "model_dir": "models/SALT3/SALT3.DES5YR",
+    "M0_AB": -19.365,
+    "M0_source": "Kessler et al. 2019 (arXiv:1811.02379), H0 = 70; SALT m_B convention treated as Bessell B AB (approx. 0.1 mag)",
+    "alpha": 0.14,
+    "beta": 3.1,
+    "alpha_beta_source": "Scolnic & Kessler 2016, ApJL 822, L35, G10 model",
+    "sigma_coh": 0.1,
+    "c_asym_gauss": [
+      -0.043,
+      0.052,
+      0.107
+    ],
+    "x1_asym_gauss": [
+      0.945,
+      1.553,
+      0.257
+    ],
+    "population_source": "Scolnic & Kessler 2016 (arXiv:1603.01559), Table 1, row All, G10",
+    "c_range": [
+      -0.3,
+      0.3
+    ],
+    "x1_range": [
+      -3.0,
+      3.0
+    ],
+    "restlambda_range": [
+      2800.0,
+      8000.0
+    ],
+    "band_response_threshold": 0.01,
+    "rest_filter": "filters/Bessell90/Bessell90_K09/B.dat"
+  },
+  "cc_model": {
+    "library": "NON1ASED.V19_CC_noHostXT",
+    "population": [
+      "sim_ii_v19_li11revised_nodust.input",
+      "sim_ibc_v19_li11revised_nodust.input"
+    ]
+  },
+  "cosmology": {
+    "H0": 70.0,
+    "Om0": 0.3
+  },
+  "des_sbmag_values": [
+    22.5,
+    24.5,
+    26.5
+  ],
+  "condition_donor_rule": "same_band_cyclic",
+  "common_random_numbers": true,
+  "noise_scale": 1.0,
+  "criteria": {
+    "primary_features": [
+      "color_g_minus_r_ref",
+      "color_r_minus_i_ref",
+      "color_i_minus_z_ref"
+    ],
+    "class_groups": [
+      "Ia",
+      "CC_pooled"
+    ],
+    "detectability_factor": 3.0,
+    "separation_ratio": 0.5,
+    "interaction_ratio": 0.5,
+    "extraction_rule": "reliability_with_ia_band_support_regime",
+    "extraction_threshold": 0.95,
+    "recovery_max_abs_bias_mag": 0.05,
+    "coverage_68_range": [
+      0.6,
+      0.8
+    ],
+    "min_regime_points_with_targets": 2
+  },
+  "run_label": "salt3_sensitivity_v040_gp",
+  "extractor_script": "extract_robust_representation_gp.py",
+  "provenance": {
+    "specification": "preregistration/robust_representation_specification.md v0.4.0 (Section 12)",
+    "roadmap": "preregistration/hypothesis_test_go_roadmap.md v0.5.0",
+    "frozen_on": "2026-12-13",
+    "approval": "Investigator, 2026-12-13: 'ok let us try (b) only' (final pre-declared attempt)",
+    "post_hoc": "After v0.2.0 and v0.3.0 simulation output; no real-survey labels"
+  }
+}

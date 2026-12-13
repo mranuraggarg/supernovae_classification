@@ -1,6 +1,6 @@
 # Gate G1 — Robust representation specification
 
-Version: 0.3.0 (post-hoc amendment of the representation and regime rule; see Section 11, which overrides earlier sections where they differ)
+Version: 0.4.0 (final pre-declared attempt with a Gaussian-process light-curve model; Section 12 overrides earlier sections where they differ)
 Drafted: 2026-12-12 (v0.1.0); revised 2026-12-12 (v0.2.0)
 Status: **Decisions resolved by the investigator on 2026-12-12. The primary factorial is frozen by the freeze record `preregistration/g1_freeze_record_primary.json`, which holds the SHA-256 of this file, the scripts, the frozen design and the inputs.** The SALT3 sensitivity design (Section 7) is pre-registered here, before any primary output is viewed; its code is written and frozen separately before it runs.
 Roadmap: `preregistration/hypothesis_test_go_roadmap.md` v0.3.0, Gate G1
@@ -256,6 +256,25 @@ Tests with known behaviour (handover step 5), all on the final code:
 
 **Superseded.** The SALT3 v0.2.0 sensitivity run stopped incomplete when the session ended (no manifests). It is not used. The SALT3 and donor sensitivities are re-frozen against v0.3.0.
 
+
+## 12. Amendment v0.4.0 (2026-12-13): final attempt, Gaussian-process model
+
+**Status: declared in advance as the last G1 attempt.** The investigator chose this option ("ok let us try (b) only") after the v0.3.0 primary NO-GO. If v0.4.0 does not pass under the unchanged criteria, G1 is recorded as an informative negative for broad-band light-curve colours at these depths, and no further representation is tried within G1.
+
+**Why.** The v0.3.0 primary factorial (Section 11 rules, Bazin model) had a non-empty regime (z 0.04 to 0.35 under the 3-band rule) but failed C5 almost everywhere: the Bazin model's misfit to the true light curves gave colour biases up to 0.2 mag that its fit covariance did not include (68% coverage often 0.03 to 0.5), worst at high SNR. CC passband effects were also small against CC diversity (C1). The v0.3.0 NO-GO stands, recorded in `results/g1_robust_representation/factorial_production_primary_v030/`.
+
+**Information state.** Made after seeing v0.2.0 and v0.3.0 simulation output. No real-survey label, photometry or untouched-object feature read. Post hoc; must be reported as such, together with the fact that this is the third representation tried.
+
+**What changes: the light-curve model only** (`scripts/extract_robust_representation_gp.py`, selected by the design key `extractor_script`). Everything before the fit (observation rule, season, support, points count, peak coverage) is the v0.3.0 code, imported unchanged.
+- Model: per season, independent Gaussian processes for the supported bands, sharing amplitude η and time scale ℓ_t (Matern-3/2 in observer time; bands decoupled by a fixed 300 Å squared-exponential in nominal band wavelength g 4800, r 6250, i 7650, z 9000 Å, one table for both surveys). Zero mean on flux scaled by the season's largest |flux|. η and ℓ_t (2 to 100 d) by maximum marginal likelihood from three deterministic starts.
+- t_ref: maximum of the r-band predictive mean (0.25 d grid), strictly inside the r-band observations; t_late as before.
+- Colours: from predictive means; uncertainty = half the 16 to 84% range of colours from 400 seeded posterior samples, each read at its own r-band maximum within ±10 d (0.5 d grid), so the t_ref uncertainty is carried. A colour is missing if a predicted flux is not positive or > 5% of samples give an undefined colour.
+- Timescales: half-maximum rise (r) and decline (per band) times on the predictive means, rest frame; missing if the half level is not reached inside the data. Not primary features; no uncertainty.
+
+**Design choice made on synthetic data only.** A GP coupled across bands (fixed 6000 Å or fitted wavelength scale) shrank colours in the analytic self-test (bias up to 0.03 mag, 68% coverage 0.07 to 0.6); decoupled bands gave bias ≤ 0.011 mag and coverage 0.73 to 0.82. The choice was made on the analytic self-test, then checked once on a small simulation (40 Ia and 1 per CC template at z = 0.05 and 0.2): extraction reliability 0.92 to 1.00, colour biases mostly ≤ 0.02 mag (one CC r−i −0.054 at n = 10), coverage 0.60 to 0.97. Noise-free Hsiao known-behaviour test: pass (median |E_P − true ΔP| 0.010 mag); the zero-noise E_N artefact falls from 0.165 to 0.078 mag.
+
+**Unchanged:** all criteria C1 to C5 and their numbers (including the 68% coverage window 0.60 to 0.80, which also fails over-coverage), the regime rule of Section 11, the support-rule selection, the interpretation table, the SALT3 and donor sensitivities, and the simulated objects (same namespace and seeds as v0.2.0 and v0.3.0).
+
 ## 10. Change log
 
 | Version | Date | Change | Target-label information available |
@@ -263,3 +282,4 @@ Tests with known behaviour (handover step 5), all on the final code:
 | 0.1.0 | 2026-12-12 | First draft | As stated in v0.1.0 |
 | 0.2.0 | 2026-12-12 | Decisions resolved from the investigator's handover and answers: Ia luminosity sourced (DG1-8); revised DG1-11 with interactions, two denominators, direction-specific detectability and multiple-comparison control; support-rule comparison and selection pre-registered (DG1-1); redshift grid extended to 0.02–0.70 and realizations doubled (DG1-2, DG1-12); diverse-Ia SALT3 sensitivity and alternative-donor sensitivity pre-registered (DG1-7, DG1-9); within-class framing; missing-band table corrected; known-behaviour E_N finding recorded | Unchanged: no Ia/CC information about any untouched object; label-free G4 counts used in the support-rule selection |
 | 0.3.0 | 2026-12-13 | Post-hoc amendment after the v0.2.0 NO-GO (Section 11): censored timescales, loss classification with a peak-coverage support condition, regime rule on Ia band support instead of Ia overall yield | v0.2.0 simulation output seen; no real-survey labels or untouched-object features |
+| 0.4.0 | 2026-12-13 | Final pre-declared attempt (Section 12): Gaussian-process light-curve model; criteria unchanged | v0.2.0 and v0.3.0 simulation output seen; no real-survey labels or untouched-object features |

@@ -1,16 +1,16 @@
 # Roadmap to a GO for the Confirmatory Instrument-Aware Transfer Test
 
-Version: 0.4.0 (planning draft)
+Version: 0.5.0 (planning draft)
 Drafted: 2026-12-12 (v0.1.0); revised 2026-12-12 (v0.2.0, v0.3.0, see Section 8)
 Status: PLANNING DOCUMENT — NOT A FROZEN PREREGISTRATION
 Gate: NO-GO for confirmatory testing until Gates G0–G5 below are passed
 
-**Gate status (v0.4.0):**
+**Gate status (v0.5.0):**
 
 | Gate | Status | Record |
 |---|---|---|
 | G0 | **PASSED** 2026-12-12 | `docs/analysis/g0_integrity_audit_record.md` |
-| G1 | v0.2.0 primary factorial: **NO-GO** (extraction regime empty, 2026-12-12). Specification amended post hoc to v0.3.0 (censored timescales, peak-coverage support rule, regime on Ia band support); v0.3.0 primary re-run in progress | `preregistration/robust_representation_specification.md` Section 11, `preregistration/g1_freeze_record_v0.3.0.json` |
+| G1 | NO-GO for v0.2.0 (regime empty) and v0.3.0 (colour recovery). Final pre-declared attempt v0.4.0 (Gaussian-process model, criteria unchanged) in progress; if it fails, G1 is recorded as an informative negative | `preregistration/robust_representation_specification.md` Sections 11–12, `preregistration/g1_freeze_record_v0.4.0.json` |
 | G2 | Not started; decision D1 open | — |
 | G3 | Not started; decision D2 open | — |
 | G4 | Availability counted; **pass/fail not yet decidable** (needs the G1 support rule and the G3 power target) | `results/confirmation_sample_availability/` |
@@ -281,3 +281,4 @@ This draft may be revised until G5. Each revision increments the version, record
 | 0.2.0 | 2026-12-12 | Record G0 as passed; record the G4 availability count and the label-reading rule for the confirmation sample; add the gate status table. No gate criterion, endpoint or decision rule was changed. | As for 0.1.0, plus the pooled secure-type flag (Ia and CC not distinguished) for all HEAD objects, used only for the counts in G4. No Ia/CC information for any untouched object. |
 | 0.3.0 | 2026-12-12 | G1 amendments before the production factorial: revised 95% extraction rule (reliability per class plus Ia overall yield; CC support reported without threshold); G1 criteria fixed in the G1 specification v0.2.0 instead of at G5; passband factor in G1 is responses only, calibration offsets moved to G2 as a separate contrast; within-class framing; mandatory SALT3 sensitivity with a pre-registered interpretation table. Approved by the investigator ("adopt the revised DG1-11", "yes on the staged DG1-7 approach"). | As for 0.2.0. No Ia/CC information for any untouched object; no G1 production output seen. |
 | 0.4.0 | 2026-12-13 | Record the G1 v0.2.0 NO-GO. *Post-hoc amendment of the G1 95% extraction rule:* the Ia condition is on band support instead of overall usable yield; too-few-points and peak-not-covered losses are classed as observational and reported without threshold. Made after seeing v0.2.0 simulation output, approved by the investigator; it must be reported as post hoc. | As for 0.3.0, plus v0.2.0 G1 simulation output. No real-survey labels; no untouched-object features. |
+| 0.5.0 | 2026-12-13 | Record the G1 v0.3.0 NO-GO; declare v0.4.0 (Gaussian-process light-curve model, all criteria unchanged) as the final G1 attempt, approved by the investigator. | As for 0.4.0, plus v0.3.0 G1 simulation output. No real-survey labels; no untouched-object features. |

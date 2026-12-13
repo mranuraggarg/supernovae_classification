@@ -1,0 +1,29 @@
+{
+  "mode": "synthetic_self_test",
+  "script": "extract_robust_representation_gp.py",
+  "spec_version": "0.4.0",
+  "created_utc": "2026-12-13T04:04:36.581331+00:00",
+  "checks": {
+    "recovery_and_coverage": true,
+    "deterministic": true,
+    "support_rule_missing_i": true,
+    "rejection_stage": true
+  },
+  "details": {
+    "recovery_bias": {
+      "color_g_minus_r_ref": 0.003402454798601011,
+      "color_r_minus_i_ref": -0.010572073128540749,
+      "color_i_minus_z_ref": 0.006025943311940382
+    },
+    "coverage_68": {
+      "color_g_minus_r_ref": 0.8166666666666667,
+      "color_r_minus_i_ref": 0.7333333333333333,
+      "color_i_minus_z_ref": 0.7333333333333333
+    },
+    "accepted_of_60": 60
+  },
+  "all_pass": true,
+  "real_survey_data_read": false,
+  "labels_read": false,
+  "script_sha256": "8350d3b4803f4996826090fb8669cf25bf6651973b91ab5f5af6371b7645e4c2"
+}

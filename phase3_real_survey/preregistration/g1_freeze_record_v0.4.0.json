@@ -1,0 +1,42 @@
+{
+  "record": "G1 freeze v0.4.0, final pre-declared attempt (Gaussian-process model): primary, SALT3 and donor factorials",
+  "created_utc": "2026-12-13T04:04:36.757614+00:00",
+  "git_head_at_freeze": "05aa21f6ab90290a546e32b2ba2c8eed7d81df81",
+  "approval": "Investigator, 2026-12-13: 'ok let us try (b) only' (final pre-declared attempt)",
+  "post_hoc": "After v0.2.0 and v0.3.0 simulation output; no real-survey labels",
+  "information_state": {
+    "v020_and_v030_primary_output_seen": true,
+    "v040_production_output_seen": false,
+    "real_survey_labels_read": false,
+    "untouched_object_features_computed": false
+  },
+  "runs_authorized": {
+    "primary_v040_gp": {
+      "design": "preregistration/g1_factorial_design_primary_v040_gp_frozen.json",
+      "outdir": "phase3_real_survey/results/g1_robust_representation/factorial_production_primary_v040_gp"
+    },
+    "salt3_sensitivity_v040_gp": {
+      "design": "preregistration/g1_factorial_design_salt3_sensitivity_v040_gp_frozen.json",
+      "outdir": "phase3_real_survey/results/g1_robust_representation/factorial_production_salt3_sensitivity_v040_gp"
+    },
+    "donor_random_v040_gp": {
+      "design": "preregistration/g1_factorial_design_donor_random_v040_gp_frozen.json",
+      "outdir": "phase3_real_survey/results/g1_robust_representation/factorial_production_donor_random_v040_gp"
+    }
+  },
+  "note": "The two runner scripts gain only the design key extractor_script (default unchanged); they are installed after the v0.3.0 donor run has started so that run keeps its v0.3.0 hashes.",
+  "repository_files_sha256": {
+    "phase3_real_survey/preregistration/robust_representation_specification.md": "997f77c8d6bd34bc3babaa0de7362e9ada65f526438f3bc6371fbe3a086b446f",
+    "phase3_real_survey/preregistration/hypothesis_test_go_roadmap.md": "71e4407ba60539b4363115e7308339e9b4832a0896f0cdd1b609316e7cb64a5e",
+    "phase3_real_survey/preregistration/g1_factorial_design_primary_v040_gp_frozen.json": "45faedefbf5f912bd104337f3a2a8dabdb3c6990c96504d2191ec75f23084adb",
+    "phase3_real_survey/preregistration/g1_factorial_design_salt3_sensitivity_v040_gp_frozen.json": "48e20a9895f65d25c29f49eb047669a12885baff2a6ab481215712db117c1406",
+    "phase3_real_survey/preregistration/g1_factorial_design_donor_random_v040_gp_frozen.json": "56feab85782415ed39f3ad265520d4d1e4ff4f6030270e5b8726e685aae9e719",
+    "phase3_real_survey/scripts/extract_robust_representation.py": "8d8e96a87cf48192b917fd931ce55a9cbca15f0c459308ac1b89f8acd0bbab84",
+    "phase3_real_survey/scripts/extract_robust_representation_gp.py": "8350d3b4803f4996826090fb8669cf25bf6651973b91ab5f5af6371b7645e4c2",
+    "phase3_real_survey/scripts/run_stage3c_production_monte_carlo.py": "da7f839a85ba5d0f081cde1fa2db3498debf4e8a6963118f6d83a6b0b6aab086",
+    "phase3_real_survey/results/confirmation_sample_availability/g4_availability_counts.json": "7c929eb0a64b099d12118bc6bfe1950a6678fc689724a4a3c887d5c0c083d88e",
+    "phase3_real_survey/results/g1_robust_representation/self_test/representation_gp_self_test.json": "b222bab9121d03205092743c91205752d01f190c625a41a11b4c7eb4ce151dab",
+    "phase3_real_survey/scripts/run_representation_operator_factorial.py": "cc2ca650dfaefb5dca045a6afe71da603c51ca4e2b25aa544e2dd0c3c4747f1b",
+    "phase3_real_survey/scripts/run_representation_salt3_sensitivity.py": "612244efe1230275147e7cb062cd35330ef53e284cd09cf41c3d30627cc7fbad"
+  }
+}
