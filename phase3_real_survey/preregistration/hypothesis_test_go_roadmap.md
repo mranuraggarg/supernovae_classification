@@ -1,16 +1,16 @@
 # Roadmap to a GO for the Confirmatory Instrument-Aware Transfer Test
 
-Version: 0.5.0 (planning draft)
+Version: 0.6.0 (closed: informative negative)
 Drafted: 2026-12-12 (v0.1.0); revised 2026-12-12 (v0.2.0, v0.3.0, see Section 8)
 Status: PLANNING DOCUMENT — NOT A FROZEN PREREGISTRATION
 Gate: NO-GO for confirmatory testing until Gates G0–G5 below are passed
 
-**Gate status (v0.5.0):**
+**Gate status (v0.6.0):**
 
 | Gate | Status | Record |
 |---|---|---|
 | G0 | **PASSED** 2026-12-12 | `docs/analysis/g0_integrity_audit_record.md` |
-| G1 | NO-GO for v0.2.0 (regime empty) and v0.3.0 (colour recovery). Final pre-declared attempt v0.4.0 (Gaussian-process model, criteria unchanged) in progress; if it fails, G1 is recorded as an informative negative | `preregistration/robust_representation_specification.md` Sections 11–12, `preregistration/g1_freeze_record_v0.4.0.json` |
+| G1 | **NO-GO, final** (v0.2.0, v0.3.0, v0.4.0 GP). Registered as an informative negative; hypothesis closed (Section 9) | `preregistration/robust_representation_specification.md` Sections 11–12; `results/g1_robust_representation/factorial_production_*` |
 | G2 | Not started; decision D1 open | — |
 | G3 | Not started; decision D2 open | — |
 | G4 | Availability counted; **pass/fail not yet decidable** (needs the G1 support rule and the G3 power target) | `results/confirmation_sample_availability/` |
@@ -282,3 +282,20 @@ This draft may be revised until G5. Each revision increments the version, record
 | 0.3.0 | 2026-12-12 | G1 amendments before the production factorial: revised 95% extraction rule (reliability per class plus Ia overall yield; CC support reported without threshold); G1 criteria fixed in the G1 specification v0.2.0 instead of at G5; passband factor in G1 is responses only, calibration offsets moved to G2 as a separate contrast; within-class framing; mandatory SALT3 sensitivity with a pre-registered interpretation table. Approved by the investigator ("adopt the revised DG1-11", "yes on the staged DG1-7 approach"). | As for 0.2.0. No Ia/CC information for any untouched object; no G1 production output seen. |
 | 0.4.0 | 2026-12-13 | Record the G1 v0.2.0 NO-GO. *Post-hoc amendment of the G1 95% extraction rule:* the Ia condition is on band support instead of overall usable yield; too-few-points and peak-not-covered losses are classed as observational and reported without threshold. Made after seeing v0.2.0 simulation output, approved by the investigator; it must be reported as post hoc. | As for 0.3.0, plus v0.2.0 G1 simulation output. No real-survey labels; no untouched-object features. |
 | 0.5.0 | 2026-12-13 | Record the G1 v0.3.0 NO-GO; declare v0.4.0 (Gaussian-process light-curve model, all criteria unchanged) as the final G1 attempt, approved by the investigator. | As for 0.4.0, plus v0.3.0 G1 simulation output. No real-survey labels; no untouched-object features. |
+| 0.6.0 | 2026-12-13 | Close the roadmap: G1 NO-GO after the final pre-declared attempt (v0.4.0); register the informative negative (Section 9). No Ia-only follow-up. | As for 0.5.0, plus v0.4.0 G1 simulation output. No real-survey labels; no untouched-object features; the Ia/CC split of the untouched sample was never read. |
+
+## 9. Closure (2026-12-13): G1 NO-GO, informative negative
+
+G1 failed under its frozen criteria in all three attempts, all in simulation only:
+
+| Attempt | Representation | Outcome |
+|---|---|---|
+| v0.2.0 | Joint Bazin fit | NO-GO: extraction regime empty (timescales at fit bounds) |
+| v0.3.0 (post hoc) | Bazin, censored timescales, peak-coverage support rule | NO-GO: colour recovery (C5) failed; model misfit up to 0.2 mag with under-covered errors |
+| v0.4.0 (post hoc, declared final) | Gaussian-process light curves, criteria unchanged | NO-GO: recovery largely fixed, but the passband effect was not detectable for pooled CC (C1 failed in 21–23 of 24 rows per direction) |
+
+The SALT3 diverse-Ia and alternative-donor sensitivity runs were completed for every attempt and did not change any verdict.
+
+**Registered result.** With broad-band light-curve colours at SDSS-II and DES-SN5YR depths and the available confirmation-sample sizes, the passband difference between the two systems is measurable for Type Ia supernovae (in v0.4.0, 13 of 24 Ia rows passed every criterion for DES→SDSS) but not for the pooled core-collapse population. An instrument-aware transfer test that requires both classes therefore cannot be validated with this representation, and the confirmatory test of Section 1 is not run. G2–G5 are not started.
+
+**Status.** The hypothesis is closed as an informative negative. The untouched confirmation sample was never examined: no feature was computed and its Ia/CC split was never read, so it stays available for any future, separately preregistered question. An Ia-only test would be a new hypothesis, not a continuation of this one; none is planned.
